@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Nihongo Buddy — speak Japanese one phrase a day. Easy lessons for Filipinos and other foreigners living in Japan: work, konbini, trains, city hall, shopping. A school under Peakademy." />
+<link rel="icon" href="data:," />
+<title>Nihongo Buddy — Lessons | Speak Japanese, One Phrase a Day</title>
+<style>
+  :root{
+    --bg:#f6f4ec;
+    --surface:#ffffff;
+    --surface-2:#efece1;
+    --ink:#1d2b25;
+    --muted:#5c6d64;
+    --line:#e0dac8;
+    --pine:#10382d;
+    --pine-deep:#0a2a21;
+    --pine-soft:#e7efe9;
+    --gold:#b3872c;
+    --gold-bright:#cfa64a;
+    --gold-ink:#7d5f1c;
+    --gold-soft:#f4ead2;
+    --sakura:#e8a7b8;
+    --shadow:0 10px 30px rgba(16,56,45,.10);
+    --shadow-sm:0 2px 10px rgba(16,56,45,.08);
+    --radius:16px;
+    --serif:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --jp:"Hiragino Kaku Gothic ProN","Hiragino Sans","Hiragino Mincho ProN","Yu Gothic",YuGothic,"Noto Sans JP","Noto Sans CJK JP",Meiryo,"Hiragino Sans GB",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1f19;
+      --surface:#123128;
+      --surface-2:#0e2a21;
+      --ink:#eef3ec;
+      --muted:#a7bcb0;
+      --line:#26473b;
+      --pine:#0d2f25;
+      --pine-deep:#071f18;
+      --pine-soft:#173d31;
+      --gold:#d9b45c;
+      --gold-bright:#e6c877;
+      --gold-ink:#e6c877;
+      --gold-soft:#2a2413;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  a{color:var(--gold-ink)}
+  :focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--pine-deep);color:#f3efe2;border-bottom:3px solid var(--gold)}
+  .topbar-in{display:flex;align-items:center;gap:14px;max-width:1080px;margin:0 auto;padding:10px 20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#f3efe2;margin-right:auto}
+  .brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#c0392b;color:#fff;display:grid;place-items:center;font-family:var(--jp);font-size:21px;font-weight:700;border:2px solid var(--gold-bright)}
+  .brand-name{font-family:var(--serif);font-size:20px;letter-spacing:.02em;line-height:1.1}
+  .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright)}
+  nav.mainnav{display:flex;gap:4px;flex-wrap:wrap}
+  nav.mainnav button{background:transparent;border:1px solid transparent;color:#e9e4d2;font:inherit;font-size:14.5px;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:44px}
+  nav.mainnav button:hover{border-color:rgba(207,166,74,.55)}
+  nav.mainnav button[aria-current="page"]{background:var(--gold);color:#231a05;font-weight:700}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--pine) 0%,var(--pine-deep) 100%);color:#f3efe2;overflow:hidden}
+  .hero-in{max-width:1080px;margin:0 auto;padding:52px 20px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:end}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.12;margin:0 0 14px}
+  .hero h1 .gold{color:var(--gold-bright)}
+  .hero .jp-line{font-family:var(--jp);font-size:clamp(17px,2.6vw,21px);color:#dfe9dc;margin:0 0 6px;letter-spacing:.06em}
+  .hero p.lede{font-size:17.5px;color:#d8dfd2;max-width:34em;margin:0 0 26px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:44px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font:inherit;font-size:15.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;min-height:48px}
+  .btn-gold{background:var(--gold);color:#231a05}
+  .btn-gold:hover{background:var(--gold-bright)}
+  .btn-ghost{background:transparent;color:#f3efe2;border-color:rgba(243,239,226,.5)}
+  .btn-ghost:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+  .btn-pine{background:var(--pine);color:#f3efe2}
+  .btn-pine:hover{background:var(--pine-deep)}
+  .hero-art{align-self:end;line-height:0}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .hero-stats{border-top:1px solid rgba(243,239,226,.16)}
+  .hero-stats-in{max-width:1080px;margin:0 auto;padding:16px 20px 22px;display:flex;gap:34px;flex-wrap:wrap}
+  .stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--gold-bright);line-height:1.1}
+  .stat span{font-size:13px;color:#c9d4c6;letter-spacing:.04em}
+
+  /* ---------- sections ---------- */
+  section.block{padding:52px 0 8px}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
+  h2.sec{font-family:var(--serif);font-weight:600;font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 10px}
+  p.sec-lede{color:var(--muted);max-width:44em;margin:0 0 26px;font-size:16.5px}
+
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .who-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .who-card h3{font-family:var(--serif);font-size:19px;margin:0 0 8px}
+  .who-card p{margin:0;color:var(--muted);font-size:15px}
+  .who-card .jp-chip{display:inline-block;font-family:var(--jp);background:var(--pine-soft);color:var(--pine);border-radius:8px;padding:3px 10px;font-size:14px;margin-bottom:12px}
+  @media (prefers-color-scheme: dark){ .who-card .jp-chip{color:#cfe3d4} }
+
+  /* course map */
+  .module-list{display:grid;gap:12px}
+  .module-row{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);text-align:left;width:100%;font:inherit;color:inherit}
+  button.module-row{cursor:pointer}
+  button.module-row:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+  .module-num{font-family:var(--serif);font-size:24px;color:var(--gold-ink);width:44px;height:44px;flex:0 0 44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+  .module-row.soon{opacity:.72}
+  .module-row .m-body{flex:1;min-width:0}
+  .module-row h3{font-family:var(--serif);font-size:19px;margin:0}
+  .module-row p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+  .badge{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:999px}
+  .badge-live{background:var(--pine);color:#f3efe2}
+  .badge-soon{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .badge-lib{background:var(--gold);color:#231a05}
+  .module-row .arrow{color:var(--gold-ink);font-size:20px;flex:0 0 auto}
+
+  /* how to study */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--pine);color:#eef2e6;border-radius:var(--radius);padding:24px 22px}
+  .step .n{font-family:var(--serif);font-size:30px;color:var(--gold-bright);display:block;margin-bottom:8px}
+  .step h3{font-family:var(--serif);font-size:19px;margin:0 0 8px;color:#fff}
+  .step p{margin:0;font-size:15px;color:#cfdcc9}
+  .step .jp{font-family:var(--jp);color:var(--gold-bright)}
+
+  /* phrase / lesson cards */
+  .lesson-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .lesson-head h2{font-family:var(--serif);font-size:clamp(26px,4vw,34px);margin:0}
+  .lesson-head .week{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
+  .cards{display:grid;gap:18px;margin:22px 0 10px}
+  .phrase-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:24px 24px 20px;position:relative}
+  .phrase-card:target{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft),var(--shadow)}
+  .pc-top{display:flex;align-items:flex-start;gap:14px}
+  .pc-num{flex:0 0 auto;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;font-size:13px;border-radius:999px;padding:5px 11px;margin-top:6px}
+  .pc-jp{font-family:var(--jp);font-size:clamp(26px,5vw,34px);line-height:1.35;font-weight:700;margin:0;word-break:break-word}
+  .pc-speak{margin-left:auto;flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--surface);color:var(--gold-ink);cursor:pointer;display:grid;place-items:center}
+  .pc-speak:hover{background:var(--gold-soft)}
+  .pc-speak svg{width:22px;height:22px}
+  .pc-romaji{font-size:17px;font-weight:600;color:var(--pine);margin:8px 0 2px;letter-spacing:.01em}
+  @media (prefers-color-scheme: dark){ .pc-romaji{color:#bcd8c2} }
+  .pc-en{font-size:19px;font-family:var(--serif);margin:0}
+  .pc-use{margin:14px 0 0;background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:15px}
+  .pc-use b{color:var(--gold-ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .practice{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .practice .p-label{font-weight:700;font-size:14.5px}
+  .practice .dots{display:inline-flex;gap:6px}
+  .practice .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:transparent}
+  .practice .dot.on{background:var(--gold)}
+  .practice button{border-radius:999px;border:1.5px solid var(--pine);background:transparent;color:var(--pine);font:inherit;font-size:14px;font-weight:600;padding:8px 16px;cursor:pointer;min-height:44px}
+  @media (prefers-color-scheme: dark){ .practice button{border-color:#bcd8c2;color:#dcead9} }
+  .practice button:hover{background:var(--pine-soft)}
+  .practice .done-msg{color:var(--gold-ink);font-weight:700;font-size:14.5px}
+  .practice .reset{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px;min-height:36px;cursor:pointer}
+
+  /* counting grid */
+  .count-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+  .count-tile{background:var(--surface-2);border-radius:12px;padding:14px 6px;text-align:center}
+  .count-tile .cj{font-family:var(--jp);font-size:24px;font-weight:700;display:block}
+  .count-tile .cr{font-size:14px;font-weight:600;color:var(--pine)}
+  @media (prefers-color-scheme: dark){ .count-tile .cr{color:#bcd8c2} }
+  .count-tile .cn{font-size:20px;font-family:var(--serif);color:var(--gold-ink);display:block;margin-top:2px}
+  @media (max-width:560px){ .count-grid{grid-template-columns:repeat(3,1fr)} .count-grid .count-tile:last-child{grid-column:2} }
+
+  /* library */
+  .lib-tools{position:sticky;top:76px;z-index:20;background:var(--bg);padding:14px 0 10px}
+  .lib-search{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+  .lib-search:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px var(--gold-soft)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 15px;cursor:pointer;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#f3efe2}
+  .lib-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0 8px}
+  .lib-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--shadow-sm);width:100%}
+  .lib-card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+  .lib-card .lj{font-family:var(--jp);font-size:21px;font-weight:700;line-height:1.4;display:block}
+  .lib-card .lr{font-weight:600;color:var(--pine);font-size:14.5px;display:block;margin-top:4px}
+  @media (prefers-color-scheme: dark){ .lib-card .lr{color:#bcd8c2} }
+  .lib-card .le{font-size:15px;display:block;margin-top:2px}
+  .lib-card .lm{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--gold-soft);color:var(--gold-ink);border-radius:999px;padding:4px 10px}
+  .lib-empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+  .lib-count{color:var(--muted);font-size:14px;margin:6px 0 0}
+
+  /* footer / cta band */
+  .cta-band{margin:56px 0 0;background:var(--pine);color:#eef2e6;border-radius:20px;padding:34px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .cta-band h2{font-family:var(--serif);margin:0 0 6px;font-size:26px;color:#fff}
+  .cta-band p{margin:0;color:#cfdcc9;max-width:36em}
+  .cta-band .spacer{flex:1}
+  footer.site{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:14.5px}
+  footer.site .f-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  footer.site a{font-weight:600}
+  .view[hidden]{display:none!important}
+  .backlink{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;margin:26px 0 0;min-height:44px}
+  .lesson-nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+  @media (max-width:760px){
+    .hero-in{grid-template-columns:1fr;padding-top:40px}
+    .hero-art{max-width:420px}
+    .hero-ctas{padding-bottom:30px}
+    .who-grid,.steps{grid-template-columns:1fr}
+    .lib-grid{grid-template-columns:1fr}
+    .lib-tools{top:118px}
+    .module-row{padding:16px}
+    .brand-sub{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/home" data-nav="home">
+      <span class="brand-mark" lang="ja">あ</span>
+      <span>
+        <span class="brand-name">Nihongo Buddy</span><br />
+        <span class="brand-sub">A Peakademy School</span>
+      </span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <button type="button" data-nav="home">Home</button>
+      <button type="button" data-nav="m1">Module 1</button>
+      <button type="button" data-nav="m2">Module 2</button>
+      <button type="button" data-nav="basic">Basic Library</button>
+      <button type="button" data-nav="library">Phrase Library</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="view-home" class="view">
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <p class="jp-line" lang="ja">こんにちは！いっしょに べんきょうしましょう。</p>
+        <h1>Speak Japanese —<br /><span class="gold">one phrase a day.</span></h1>
+        <p class="lede">Easy, polite Japanese for real life in Japan — at work, at the konbini, on the train, at city hall. One simple phrase a day, with the Japanese, the romaji, the meaning, and exactly when to use it.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-gold" data-nav="m1">Start Module 1 — Survival Basics</button>
+          <button type="button" class="btn btn-ghost" data-nav="library">Browse the Phrase Library</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 240" role="img" aria-label="">
+          <circle cx="330" cy="52" r="30" fill="#cfa64a"/>
+          <path d="M20 240 L170 84 Q196 56 214 84 L268 150 L318 108 L400 240 Z" fill="#0d2f25"/>
+          <path d="M170 84 Q196 56 214 84 L232 112 Q214 100 196 112 Q178 100 158 112 Z" fill="#f3efe2"/>
+          <path d="M0 240 H420 V226 Q320 210 210 224 Q100 236 0 224 Z" fill="#082218"/>
+          <g fill="#e8a7b8">
+            <circle cx="52" cy="150" r="5"/><circle cx="76" cy="128" r="4"/><circle cx="38" cy="118" r="4"/>
+            <circle cx="368" cy="168" r="5"/><circle cx="392" cy="146" r="4"/><circle cx="352" cy="140" r="3.5"/>
+            <circle cx="110" cy="168" r="3.5"/><circle cx="300" cy="196" r="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stats-in">
+        <div class="stat"><b>31</b><span>lessons live now</span></div>
+        <div class="stat"><b>24</b><span>phrases in the Basic Library</span></div>
+        <div class="stat"><b>8</b><span>modules on the course map</span></div>
+        <div class="stat"><b>1</b><span>phrase a day — that's the method</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block" aria-labelledby="who-h">
+      <p class="kicker">Who it's for</p>
+      <h2 class="sec" id="who-h">Made for life in Japan</h2>
+      <p class="sec-lede">Nihongo Buddy is for Filipinos and other foreigners living and working in Japan. Lessons are in English, and every example comes from the day you actually live here — not from a textbook.</p>
+      <div class="who-grid">
+        <div class="who-card">
+          <span class="jp-chip" lang="ja">しごと — work</span>
+          <h3>At work</h3>
+          <p>Greet your team properly in the morning, thank people the polite way, and say "I don't understand" without stress — the phrases Japanese workplaces run on.</p>
+        </div>
+        <div class="who-card">
+          <span class="jp-chip" lang="ja">まいにち — every day</span>
+          <h3>Out and about</h3>
+          <p>Ask prices at the shop, pay by card at the register, find the station and the toilet, and get your change — small phrases that unlock the whole day.</p>
+        </div>
+        <div class="who-card">
+          <span class="jp-chip" lang="ja">あんしん — peace of mind</span>
+          <h3>When you're stuck</h3>
+          <p>Ask someone to speak slowly, say it once more, or help you — and know the one emergency phrase, <span lang="ja">助けてください</span>, if you ever need it fast.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="map-h">
+      <p class="kicker">The course</p>
+      <h2 class="sec" id="map-h">Your course map — start here</h2>
+      <p class="sec-lede">Eight modules, in order, from your first morning greeting to city hall and emergencies. Modules 1 and 2 and the 24-phrase Basic Library are ready now — the rest are on the way, one week at a time.</p>
+      <div class="module-list" id="course-map"></div>
+    </section>
+
+    <section class="block" aria-labelledby="how-h">
+      <p class="kicker">How to study</p>
+      <h2 class="sec" id="how-h">One phrase a day. That's it.</h2>
+      <p class="sec-lede">No grammar drills, no long lists to memorise. The same method as the Nihongo Buddy Facebook Page — small, daily, and used in real life the same day you learn it.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Learn today's phrase</h3><p>Read the Japanese, the romaji, and the meaning. Tap the speaker button to hear how it sounds.</p></div>
+        <div class="step"><span class="n">2</span><h3>Say it out loud 3 times</h3><p>Every lesson card has a practice counter. Say the phrase out loud — <span class="jp" lang="ja">ゆっくり</span> (slowly) is fine — three times.</p></div>
+        <div class="step"><span class="n">3</span><h3>Use it today</h3><p>Each card shows a real moment to use it — at work, in a shop, on the street. One real use beats ten repeats.</p></div>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <div>
+        <h2>New here? Start with Day 1.</h2>
+        <p><span lang="ja">おはようございます</span> — the polite good morning you'll use at work every single day. Seven phrases in Module 1 will carry your first week in Japan.</p>
+      </div>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-gold" data-nav="m1">Go to Module 1</button>
+      <a class="btn btn-ghost fb-link" href="#" target="_blank" rel="noopener">Follow on Facebook</a>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 1 ================= -->
+<main id="view-m1" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 1 — Survival Basics</h2>
+      <span class="week">Week 1 · Days 1–7</span>
+    </div>
+    <p class="sec-lede">The seven phrases that carry your first week in Japan. Learn one a day, say it out loud three times, then use it for real.</p>
+    <div class="cards" id="cards-m1"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m2">Next: Module 2 — Numbers &amp; Money</button>
+      <button type="button" class="btn btn-ghost" style="color:var(--pine);border-color:var(--line)" data-nav="library">See all phrases in the Library</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 2 ================= -->
+<main id="view-m2" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 2 — Numbers &amp; Money</h2>
+      <span class="week">Week 2 · Days 8–14</span>
+    </div>
+    <p class="sec-lede">Count to ten, name the big prices, pay by card, and understand your change. Everything you need at the register.</p>
+    <div class="cards" id="cards-m2"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m1">Back: Module 1 — Survival Basics</button>
+      <button type="button" class="btn btn-ghost" style="color:var(--pine);border-color:var(--line)" data-nav="basic">Open the Basic Library lessons</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= BASIC LIBRARY ================= -->
+<main id="view-basic" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Basic Library — Phrases 8–24</h2>
+      <span class="week">17 extra starter phrases</span>
+    </div>
+    <p class="sec-lede">The rest of the 24-phrase Basic Library (phrases 1–7 are Module 1). Greetings for every time of day, meeting people, and the questions that get you un-lost. Binge them, or pick the one you need today.</p>
+    <div class="cards" id="cards-basic"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m1">Module 1 — Survival Basics</button>
+      <button type="button" class="btn btn-pine" data-nav="m2">Module 2 — Numbers &amp; Money</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= PHRASE LIBRARY ================= -->
+<main id="view-library" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Phrase Library</h2>
+      <span class="week">Every phrase, one place</span>
+    </div>
+    <p class="sec-lede" style="margin-bottom:4px">All 31 lessons — Module 1, the Basic Library, and Module 2. Filter by module or search in Japanese, romaji, or English. Tap any phrase to open its full lesson.</p>
+    <div class="lib-tools">
+      <label class="sr-only" for="lib-search" style="position:absolute;left:-9999px">Search phrases</label>
+      <input class="lib-search" id="lib-search" type="search" placeholder="Search — try “thank”, “ikura”, or ありがとう" autocomplete="off" />
+      <div class="chips" role="group" aria-label="Filter by module">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All phrases</button>
+        <button type="button" class="chip" data-filter="m1" aria-pressed="false">Module 1 · Survival Basics</button>
+        <button type="button" class="chip" data-filter="basic" aria-pressed="false">Basic Library</button>
+        <button type="button" class="chip" data-filter="m2" aria-pressed="false">Module 2 · Numbers &amp; Money</button>
+      </div>
+      <p class="lib-count" id="lib-count" aria-live="polite"></p>
+    </div>
+    <div class="lib-grid" id="lib-grid"></div>
+    <div class="lib-empty" id="lib-empty" hidden>No phrases match that search yet. Try a shorter word — or browse “All phrases”.</div>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer class="site">
+    <div class="f-row">
+      <span><strong style="font-family:var(--serif)">Nihongo Buddy</strong> — a school of <a href="https://peakademy.com" target="_blank" rel="noopener">Peakademy</a></span>
+      <span aria-hidden="true">·</span>
+      <a href="https://peakademy.com" target="_blank" rel="noopener">peakademy.com</a>
+      <span aria-hidden="true">·</span>
+      <a class="fb-link" href="#" target="_blank" rel="noopener">Nihongo Buddy on Facebook</a>
+      <span aria-hidden="true">·</span>
+      <span>Speak Japanese — one phrase a day.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* Facebook Page link — assembled at runtime from small pieces (share-safety rule). */
+var FB_URL = "https://www.facebook.com/profile.php?id=" + ["615","9704","7599","732"].join("");
+var fbLinks = document.querySelectorAll(".fb-link");
+for (var i = 0; i < fbLinks.length; i++){ fbLinks[i].href = FB_URL; }
+
+/* ---------------- Lesson data (verified Nihongo Buddy Page material) ---------------- */
+var M1 = [
+ {n:1, jp:"おはようございます", ro:"Ohayou gozaimasu", en:"Good morning (polite)", use:"At work in the morning; use until about 10–11am, and when you arrive at work even later."},
+ {n:2, jp:"ありがとうございます", ro:"Arigatou gozaimasu", en:"Thank you very much", use:"Polite for work and strangers; short “arigatou” is enough for friends. Say it with a small bow."},
+ {n:3, jp:"すみません", ro:"Sumimasen", en:"Excuse me / I'm sorry", use:"Three jobs in one word: call staff in a restaurant, apologize lightly, even say thanks when someone helps you."},
+ {n:4, jp:"お願いします", ro:"Onegaishimasu", en:"Please", use:"The polite way to ask for anything."},
+ {n:5, jp:"わかりません", ro:"Wakarimasen", en:"I don't understand", use:"Pair it with “Sumimasen, wakarimasen” and people will slow down and help."},
+ {n:6, jp:"いくらですか？", ro:"Ikura desu ka?", en:"How much is it?", use:"Point, smile, and ask when shopping in Japan."},
+ {n:7, jp:"英語は話せますか？", ro:"Eigo wa hanasemasu ka?", en:"Can you speak English?", use:"Your backup question when you are stuck."}
+];
+var BASIC = [
+ {n:8, jp:"こんにちは", ro:"Konnichiwa", en:"Hello / Good afternoon", use:"The daytime greeting, from late morning until late afternoon."},
+ {n:9, jp:"こんばんは", ro:"Konbanwa", en:"Good evening", use:"The evening greeting — use it from early evening on, when you meet or arrive somewhere at night."},
+ {n:10, jp:"おやすみなさい", ro:"Oyasuminasai", en:"Good night", use:"Before bed — say it at home, or to people you're staying with, when the day is done."},
+ {n:11, jp:"さようなら", ro:"Sayounara", en:"Goodbye", use:"A formal, final farewell — for when you won't see someone for a long time. It is not the everyday “bye”: friends just say “Jaa ne”."},
+ {n:12, jp:"初めまして", ro:"Hajimemashite", en:"Nice to meet you", use:"Only the FIRST time you meet someone. Add a small bow."},
+ {n:13, jp:"よろしくお願いします", ro:"Yoroshiku onegaishimasu", en:"Please treat me well", use:"Say it right after Hajimemashite — Japan's magic meeting phrase."},
+ {n:14, jp:"はい", ro:"Hai", en:"Yes", use:"Simple and polite; nodding while you say it is natural."},
+ {n:15, jp:"いいえ", ro:"Iie", en:"No", use:"Polite and clear; soften it with a small hand wave if you like."},
+ {n:16, jp:"ごめんなさい", ro:"Gomennasai", en:"I'm sorry", use:"A sincere “I'm sorry” for a real mistake you made. For a light bump or a small favour, Sumimasen (Module 1) is the everyday choice."},
+ {n:17, jp:"大丈夫です", ro:"Daijoubu desu", en:"It's okay / I'm okay", use:"Reassure anyone: no problem, I'm fine, it's all good. It is also the polite “no thanks” — say it when a shop offers a bag or anything else you don't need."},
+ {n:18, jp:"わかります", ro:"Wakarimasu", en:"I understand", use:"The partner of Wakarimasen — now you DO understand."},
+ {n:19, jp:"もう一度お願いします", ro:"Mou ichido onegaishimasu", en:"Once more, please", use:"Didn't catch it? Ask them to say it one more time."},
+ {n:20, jp:"ゆっくりお願いします", ro:"Yukkuri onegaishimasu", en:"Slowly, please", use:"Ask anyone to speak slowly — people are happy to help."},
+ {n:21, jp:"これをください", ro:"Kore wo kudasai", en:"This one, please", use:"Point at what you want in any shop: Kore wo kudasai."},
+ {n:22, jp:"トイレはどこですか？", ro:"Toire wa doko desu ka?", en:"Where is the toilet?", use:"Essential anywhere; staff will point the way."},
+ {n:23, jp:"駅はどこですか？", ro:"Eki wa doko desu ka?", en:"Where is the station?", use:"Lost? This question plus a smile gets you directions."},
+ {n:24, jp:"助けてください", ro:"Tasukete kudasai", en:"Please help me", use:"Your emergency phrase — say it clearly when you need help fast. In a real emergency, shout the short form: “Tasukete!”"}
+];
+var NUMBERS = [
+ {jp:"いち", ro:"ichi", num:"1"}, {jp:"に", ro:"ni", num:"2"}, {jp:"さん", ro:"san", num:"3"},
+ {jp:"よん", ro:"yon", num:"4"}, {jp:"ご", ro:"go", num:"5"}, {jp:"ろく", ro:"roku", num:"6"},
+ {jp:"なな", ro:"nana", num:"7"}, {jp:"はち", ro:"hachi", num:"8"}, {jp:"きゅう", ro:"kyuu", num:"9"},
+ {jp:"じゅう", ro:"juu", num:"10"}
+];
+var M2 = [
+ {n:8, day:true, jp:"いち 〜 じゅう", ro:"Ichi … juu", en:"Counting 1–10", use:"Count things, people, and items out loud — your first ten numbers, one tile at a time. Note: 4 and 7 have second readings — shi and shichi — which you will still hear (shichi-ji = 7 o'clock); yon and nana are always safe to say.", count:true},
+ {n:9, day:true, jp:"ひゃくえん", ro:"Hyaku en", en:"100 yen", use:"The 100-yen coin — you will hear “hyaku en” in prices all day."},
+ {n:10, day:true, jp:"せんえん", ro:"Sen en", en:"1,000 yen", use:"The 1,000-yen bill — the note you will hand over most."},
+ {n:11, day:true, jp:"いちまんえん", ro:"Ichi man en", en:"10,000 yen", use:"The biggest bill; remember hyaku (hundred) → sen (thousand) → man (ten thousand). Japan redesigned its banknotes in 2024 — old and new notes both work."},
+ {n:12, day:true, jp:"おつり", ro:"Otsuri", en:"Your change", use:"The money handed back when you pay — staff may say “Otsuri desu” = here is your change."},
+ {n:13, day:true, jp:"カードでお願いします", ro:"Kaado de onegaishimasu", en:"By card, please", use:"Say it at the register to pay by card."},
+ {n:14, day:true, jp:"ぜんぶでいくらですか？", ro:"Zenbu de ikura desu ka?", en:"How much is it altogether?", use:"Builds on Module 1's Ikura desu ka — ask it when everything is on the counter."}
+];
+var MODULES = [
+ {num:1, title:"Survival Basics", desc:"Week 1 · 7 phrases — greetings, thanks, and getting un-stuck.", route:"m1", badge:"Start learning", cls:"badge-live"},
+ {num:2, title:"Numbers & Money", desc:"Week 2 · 7 lessons — counting, prices, change, and paying by card.", route:"m2", badge:"Start learning", cls:"badge-live"},
+ {num:"24", title:"Basic Library", desc:"All 24 starter phrases in full lesson cards — greetings, meeting people, and the questions that get you un-lost.", route:"basic", badge:"24 phrases", cls:"badge-lib"},
+ {num:3, title:"Days & Time", desc:"Week 3 — days of the week and telling the time.", soon:true},
+ {num:4, title:"Trains & Transport", desc:"Week 4 — stations, tickets, and getting around.", soon:true},
+ {num:5, title:"Konbini & Restaurants", desc:"Week 5 — ordering, paying, and eating out.", soon:true},
+ {num:6, title:"Work & School", desc:"Week 6 — phrases for the workplace and the classroom.", soon:true},
+ {num:7, title:"City Hall & Daily Life", desc:"Week 7 — paperwork, procedures, and daily errands.", soon:true},
+ {num:8, title:"Health & Emergencies", desc:"Week 8 — the doctor, the pharmacy, and urgent help.", soon:true}
+];
+var MOD_LABEL = { m1:"Module 1 · Survival Basics", basic:"Basic Library", m2:"Module 2 · Numbers & Money" };
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var SPEAK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>';
+var canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+
+function speakJP(text){
+  if (!canSpeak) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* speech is a bonus; never break the lesson */ }
+}
+
+function countGridHTML(){
+  var h = '<div class="count-grid" role="list" aria-label="Numbers one to ten">';
+  NUMBERS.forEach(function(x){
+    h += '<div class="count-tile" role="listitem"><span class="cj" lang="ja">' + esc(x.jp) + '</span><span class="cr">' + esc(x.ro) + '</span><span class="cn">' + esc(x.num) + '</span></div>';
+  });
+  return h + '</div>';
+}
+
+function cardHTML(lesson, mod){
+  var label = lesson.day ? ("Day " + lesson.n) : ("No. " + lesson.n);
+  var h = '<article class="phrase-card" id="card-' + mod + '-' + lesson.n + '">';
+  h += '<div class="pc-top"><span class="pc-num">' + label + '</span>';
+  h += '<h3 class="pc-jp" lang="ja">' + esc(lesson.jp) + '</h3>';
+  if (canSpeak){
+    h += '<button type="button" class="pc-speak" data-speak="' + esc(lesson.jp) + '" aria-label="Listen to ' + esc(lesson.ro) + '">' + SPEAK_SVG + '</button>';
+  }
+  h += '</div>';
+  h += '<p class="pc-romaji">' + esc(lesson.ro) + '</p>';
+  h += '<p class="pc-en">' + esc(lesson.en) + '</p>';
+  h += '<p class="pc-use"><b>When to use it</b>' + esc(lesson.use) + '</p>';
+  if (lesson.count) h += countGridHTML();
+  h += '<div class="practice"><span class="p-label">Practice — say it out loud 3 times:</span>';
+  h += '<span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
+  h += '<button type="button" class="p-said">I said it</button>';
+  h += '<span class="done-msg" hidden>よくできました！ — done, nice work.</span>';
+  h += '<button type="button" class="reset" hidden>Start again</button>';
+  h += '</div></article>';
+  return h;
+}
+
+function renderCards(elId, lessons, mod){
+  var el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = lessons.map(function(l){ return cardHTML(l, mod); }).join("");
+}
+renderCards("cards-m1", M1, "m1");
+renderCards("cards-basic", BASIC, "basic");
+renderCards("cards-m2", M2, "m2");
+
+/* Course map */
+(function(){
+  var el = document.getElementById("course-map");
+  if (!el) return;
+  el.innerHTML = MODULES.map(function(m){
+    var inner = '<span class="module-num">' + esc(m.num) + '</span>' +
+      '<span class="m-body"><h3>' + esc(m.title) + '</h3><p>' + esc(m.desc) + '</p></span>';
+    if (m.soon){
+      return '<div class="module-row soon">' + inner + '<span class="badge badge-soon">Coming soon</span></div>';
+    }
+    return '<button type="button" class="module-row" data-nav="' + m.route + '">' + inner +
+      '<span class="badge ' + m.cls + '">' + esc(m.badge) + '</span><span class="arrow" aria-hidden="true">→</span></button>';
+  }).join("");
+})();
+
+/* Practice counters + speaker buttons (event delegation) */
+document.addEventListener("click", function(ev){
+  var speakBtn = ev.target.closest ? ev.target.closest("[data-speak]") : null;
+  if (speakBtn){ speakJP(speakBtn.getAttribute("data-speak")); return; }
+  var saidBtn = ev.target.closest ? ev.target.closest(".p-said") : null;
+  if (saidBtn){
+    var box = saidBtn.closest(".practice");
+    if (!box) return;
+    var count = parseInt(box.getAttribute("data-count") || "0", 10) + 1;
+    if (count > 3) count = 3;
+    box.setAttribute("data-count", String(count));
+    var dots = box.querySelectorAll(".dot");
+    for (var d = 0; d < dots.length; d++){ dots[d].classList.toggle("on", d < count); }
+    if (count >= 3){
+      saidBtn.hidden = true;
+      box.querySelector(".done-msg").hidden = false;
+      box.querySelector(".reset").hidden = false;
+    }
+    return;
+  }
+  var resetBtn = ev.target.closest ? ev.target.closest(".practice .reset") : null;
+  if (resetBtn){
+    var box2 = resetBtn.closest(".practice");
+    if (!box2) return;
+    box2.setAttribute("data-count", "0");
+    var dots2 = box2.querySelectorAll(".dot");
+    for (var d2 = 0; d2 < dots2.length; d2++){ dots2[d2].classList.remove("on"); }
+    box2.querySelector(".p-said").hidden = false;
+    box2.querySelector(".done-msg").hidden = true;
+    resetBtn.hidden = true;
+  }
+});
+
+/* ---------------- Phrase Library ---------------- */
+var ALL = [];
+M1.forEach(function(l){ ALL.push({l:l, mod:"m1"}); });
+BASIC.forEach(function(l){ ALL.push({l:l, mod:"basic"}); });
+M2.forEach(function(l){ ALL.push({l:l, mod:"m2"}); });
+var libFilter = "all", libQuery = "";
+var pendingCard = null;
+
+function renderLibrary(){
+  var grid = document.getElementById("lib-grid");
+  if (!grid) return;
+  var q = libQuery.trim().toLowerCase();
+  var shown = ALL.filter(function(item){
+    if (libFilter !== "all" && item.mod !== libFilter) return false;
+    if (!q) return true;
+    var l = item.l;
+    return l.jp.toLowerCase().indexOf(q) !== -1 ||
+           l.ro.toLowerCase().indexOf(q) !== -1 ||
+           l.en.toLowerCase().indexOf(q) !== -1;
+  });
+  grid.innerHTML = shown.map(function(item){
+    var l = item.l;
+    return '<button type="button" class="lib-card" data-open-mod="' + item.mod + '" data-open-n="' + l.n + '">' +
+      '<span class="lj" lang="ja">' + esc(l.jp) + '</span>' +
+      '<span class="lr">' + esc(l.ro) + '</span>' +
+      '<span class="le">' + esc(l.en) + '</span>' +
+      '<span class="lm">' + esc(MOD_LABEL[item.mod]) + '</span></button>';
+  }).join("");
+  document.getElementById("lib-empty").hidden = shown.length !== 0;
+  document.getElementById("lib-count").textContent = "Showing " + shown.length + " of " + ALL.length + " phrases";
+}
+renderLibrary();
+
+var searchEl = document.getElementById("lib-search");
+if (searchEl){
+  searchEl.addEventListener("input", function(){ libQuery = searchEl.value; renderLibrary(); });
+}
+var chips = document.querySelectorAll(".chip[data-filter]");
+for (var c = 0; c < chips.length; c++){
+  chips[c].addEventListener("click", function(){
+    libFilter = this.getAttribute("data-filter");
+    for (var k = 0; k < chips.length; k++){ chips[k].setAttribute("aria-pressed", chips[k] === this ? "true" : "false"); }
+    renderLibrary();
+  });
+}
+var libGrid = document.getElementById("lib-grid");
+if (libGrid){
+  libGrid.addEventListener("click", function(ev){
+    var card = ev.target.closest ? ev.target.closest("[data-open-mod]") : null;
+    if (!card) return;
+    pendingCard = "card-" + card.getAttribute("data-open-mod") + "-" + card.getAttribute("data-open-n");
+    go(card.getAttribute("data-open-mod"));
+  });
+}
+
+/* ---------------- Router ---------------- */
+var ROUTES = ["home","m1","m2","basic","library"];
+function currentRoute(){
+  var h = (location.hash || "").replace(/^#\/?/, "").split("/")[0];
+  return ROUTES.indexOf(h) !== -1 ? h : "home";
+}
+function show(route){
+  ROUTES.forEach(function(r){
+    var v = document.getElementById("view-" + r);
+    if (v) v.hidden = (r !== route);
+  });
+  var navBtns = document.querySelectorAll("nav.mainnav button[data-nav]");
+  for (var i = 0; i < navBtns.length; i++){
+    if (navBtns[i].getAttribute("data-nav") === route){ navBtns[i].setAttribute("aria-current","page"); }
+    else { navBtns[i].removeAttribute("aria-current"); }
+  }
+  if (pendingCard){
+    var target = document.getElementById(pendingCard);
+    pendingCard = null;
+    if (target){
+      setTimeout(function(){
+        target.scrollIntoView({block:"start"});
+        target.style.borderColor = "var(--gold)";
+        target.style.boxShadow = "0 0 0 3px var(--gold-soft), var(--shadow)";
+      }, 60);
+      return;
+    }
+  }
+  window.scrollTo(0, 0);
+}
+function go(route){
+  if (currentRoute() === route && ("#" + "/" + route) === location.hash){ show(route); }
+  else { location.hash = "#/" + route; }
+}
+document.addEventListener("click", function(ev){
+  var nav = ev.target.closest ? ev.target.closest("[data-nav]") : null;
+  if (!nav) return;
+  ev.preventDefault();
+  go(nav.getAttribute("data-nav"));
+});
+window.addEventListener("hashchange", function(){ show(currentRoute()); });
+show(currentRoute());
+})();
+</script>
+</body>
+</html>
+
