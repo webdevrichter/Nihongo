@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Nihongo Buddy — speak Japanese one phrase a day. Easy lessons for Filipinos and other foreigners living in Japan: work, konbini, trains, city hall, shopping. A school under Peakademy." />
+<link rel="icon" href="data:," />
+<title>Nihongo Buddy — Lessons | Speak Japanese, One Phrase a Day</title>
+<style>
+  :root{
+    --bg:#f6f4ec;
+    --surface:#ffffff;
+    --surface-2:#efece1;
+    --ink:#1d2b25;
+    --muted:#5c6d64;
+    --line:#e0dac8;
+    --pine:#10382d;
+    --pine-deep:#0a2a21;
+    --pine-soft:#e7efe9;
+    --gold:#b3872c;
+    --gold-bright:#cfa64a;
+    --gold-ink:#7d5f1c;
+    --gold-soft:#f4ead2;
+    --sakura:#e8a7b8;
+    --shadow:0 10px 30px rgba(16,56,45,.10);
+    --shadow-sm:0 2px 10px rgba(16,56,45,.08);
+    --radius:16px;
+    --serif:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --jp:"Hiragino Kaku Gothic ProN","Hiragino Sans","Hiragino Mincho ProN","Yu Gothic",YuGothic,"Noto Sans JP","Noto Sans CJK JP",Meiryo,"Hiragino Sans GB",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1f19;
+      --surface:#123128;
+      --surface-2:#0e2a21;
+      --ink:#eef3ec;
+      --muted:#a7bcb0;
+      --line:#26473b;
+      --pine:#0d2f25;
+      --pine-deep:#071f18;
+      --pine-soft:#173d31;
+      --gold:#d9b45c;
+      --gold-bright:#e6c877;
+      --gold-ink:#e6c877;
+      --gold-soft:#2a2413;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  a{color:var(--gold-ink)}
+  :focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:var(--pine-deep);color:#f3efe2;border-bottom:3px solid var(--gold)}
+  .topbar-in{display:flex;align-items:center;gap:14px;max-width:1080px;margin:0 auto;padding:10px 20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#f3efe2;margin-right:auto}
+  .brand-wrap{position:relative;margin-right:auto}
+  button.brand{background:none;border:none;padding:0;font:inherit;text-align:left;cursor:pointer;margin-right:0}
+  .brand-caret{color:var(--gold-bright);font-size:13px;margin-left:1px}
+  .brand-menu{position:absolute;top:calc(100% + 10px);left:0;min-width:min(302px,86vw);max-height:min(72vh,600px);overflow-y:auto;background:var(--pine-deep);border:1px solid rgba(207,166,74,.45);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:60}
+  .brand-menu .bm-item{display:flex;gap:10px;align-items:baseline;width:100%;background:none;border:none;color:#e9e4d2;font:inherit;font-size:15px;text-align:left;padding:10px 12px;border-radius:9px;cursor:pointer;min-height:44px}
+  .brand-menu .bm-item:hover{background:rgba(207,166,74,.18)}
+  .brand-menu .bm-num{color:var(--gold-bright);font-family:var(--serif);font-size:13.5px;flex:0 0 20px}
+  .brand-menu .bm-item.plain{padding-left:42px}
+  .brand-menu .bm-sep{border-top:1px solid rgba(243,239,226,.14);margin:6px 4px}
+  .brand-mark{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#c0392b;color:#fff;display:grid;place-items:center;font-family:var(--jp);font-size:21px;font-weight:700;border:2px solid var(--gold-bright)}
+  .brand-name{font-family:var(--serif);font-size:20px;letter-spacing:.02em;line-height:1.1}
+  .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright)}
+  nav.mainnav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;flex:1 1 auto}
+  nav.mainnav::-webkit-scrollbar{display:none}
+  nav.mainnav button{background:rgba(243,239,226,.07);border:1px solid rgba(207,166,74,.38);color:#e9e4d2;font:inherit;font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;flex:0 0 auto;white-space:nowrap}
+  nav.mainnav button:hover{border-color:rgba(207,166,74,.7);background:rgba(207,166,74,.18)}
+  nav.mainnav button[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:#231a05;font-weight:700}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--pine) 0%,var(--pine-deep) 100%);color:#f3efe2;overflow:hidden}
+  .hero-in{max-width:1080px;margin:0 auto;padding:52px 20px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:end}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.12;margin:0 0 14px}
+  .hero h1 .gold{color:var(--gold-bright)}
+  .hero .jp-line{font-family:var(--jp);font-size:clamp(17px,2.6vw,21px);color:#dfe9dc;margin:0 0 6px;letter-spacing:.06em}
+  .hero p.lede{font-size:17.5px;color:#d8dfd2;max-width:34em;margin:0 0 26px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:44px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font:inherit;font-size:15.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;min-height:48px}
+  .btn-gold{background:var(--gold);color:#231a05}
+  .btn-gold:hover{background:var(--gold-bright)}
+  .btn-ghost{background:transparent;color:#f3efe2;border-color:rgba(243,239,226,.5)}
+  .btn-ghost:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+  .btn-pine{background:var(--pine);color:#f3efe2}
+  .btn-pine:hover{background:var(--pine-deep)}
+  .hero-art{align-self:end;line-height:0}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .hero-stats{border-top:1px solid rgba(243,239,226,.16)}
+  .hero-stats-in{max-width:1080px;margin:0 auto;padding:16px 20px 22px;display:flex;gap:34px;flex-wrap:wrap}
+  .stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--gold-bright);line-height:1.1}
+  .stat span{font-size:13px;color:#c9d4c6;letter-spacing:.04em}
+
+  /* ---------- sections ---------- */
+  section.block{padding:52px 0 8px}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
+  h2.sec{font-family:var(--serif);font-weight:600;font-size:clamp(26px,4vw,34px);line-height:1.2;margin:0 0 10px}
+  p.sec-lede{color:var(--muted);max-width:44em;margin:0 0 26px;font-size:16.5px}
+
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .who-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .who-card h3{font-family:var(--serif);font-size:19px;margin:0 0 8px}
+  .who-card p{margin:0;color:var(--muted);font-size:15px}
+  .who-card .jp-chip{display:inline-block;font-family:var(--jp);background:var(--pine-soft);color:var(--pine);border-radius:8px;padding:3px 10px;font-size:14px;margin-bottom:12px}
+  @media (prefers-color-scheme: dark){ .who-card .jp-chip{color:#cfe3d4} }
+
+  /* course map */
+  .module-list{display:grid;gap:12px}
+  .module-row{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);text-align:left;width:100%;font:inherit;color:inherit}
+  button.module-row{cursor:pointer}
+  button.module-row:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+  .module-num{font-family:var(--serif);font-size:24px;color:var(--gold-ink);width:44px;height:44px;flex:0 0 44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+  .module-row.soon{opacity:.72}
+  .module-row .m-body{flex:1;min-width:0}
+  .module-row h3{font-family:var(--serif);font-size:19px;margin:0}
+  .module-row p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+  .badge{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:999px}
+  .badge-live{background:var(--pine);color:#f3efe2}
+  .badge-soon{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .badge-lib{background:var(--gold);color:#231a05}
+  .module-row .arrow{color:var(--gold-ink);font-size:20px;flex:0 0 auto}
+
+  /* how to study */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--pine);color:#eef2e6;border-radius:var(--radius);padding:24px 22px}
+  .step .n{font-family:var(--serif);font-size:30px;color:var(--gold-bright);display:block;margin-bottom:8px}
+  .step h3{font-family:var(--serif);font-size:19px;margin:0 0 8px;color:#fff}
+  .step p{margin:0;font-size:15px;color:#cfdcc9}
+  .step .jp{font-family:var(--jp);color:var(--gold-bright)}
+
+  /* phrase / lesson cards */
+  .lesson-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .lesson-head h2{font-family:var(--serif);font-size:clamp(26px,4vw,34px);margin:0}
+  .lesson-head .week{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink)}
+  .cards{display:grid;gap:18px;margin:22px 0 10px}
+  .phrase-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:24px 24px 20px;position:relative}
+  .phrase-card:target{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft),var(--shadow)}
+  .pc-top{display:flex;align-items:flex-start;gap:14px}
+  .pc-num{flex:0 0 auto;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;font-size:13px;border-radius:999px;padding:5px 11px;margin-top:6px}
+  .pc-jp{font-family:var(--jp);font-size:clamp(26px,5vw,34px);line-height:1.35;font-weight:700;margin:0;word-break:break-word}
+  .pc-speak{margin-left:auto;flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--surface);color:var(--gold-ink);cursor:pointer;display:grid;place-items:center}
+  .pc-speak:hover{background:var(--gold-soft)}
+  .pc-speak svg{width:22px;height:22px}
+  .pc-romaji{font-size:17px;font-weight:600;color:var(--pine);margin:8px 0 2px;letter-spacing:.01em}
+  @media (prefers-color-scheme: dark){ .pc-romaji{color:#bcd8c2} }
+  .pc-en{font-size:19px;font-family:var(--serif);margin:0}
+  .pc-use{margin:14px 0 0;background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:15px}
+  .pc-use b{color:var(--gold-ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .practice{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .practice .p-label{font-weight:700;font-size:14.5px}
+  .practice .dots{display:inline-flex;gap:6px}
+  .practice .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:transparent}
+  .practice .dot.on{background:var(--gold)}
+  .practice button{border-radius:999px;border:1.5px solid var(--pine);background:transparent;color:var(--pine);font:inherit;font-size:14px;font-weight:600;padding:8px 16px;cursor:pointer;min-height:44px}
+  @media (prefers-color-scheme: dark){ .practice button{border-color:#bcd8c2;color:#dcead9} }
+  .practice button:hover{background:var(--pine-soft)}
+  .practice .done-msg{color:var(--gold-ink);font-weight:700;font-size:14.5px}
+  .practice .reset{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px;min-height:36px;cursor:pointer}
+
+  /* counting grid */
+  .count-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+  .count-tile{background:var(--surface-2);border-radius:12px;padding:14px 6px;text-align:center}
+  .count-tile .cj{font-family:var(--jp);font-size:24px;font-weight:700;display:block}
+  .count-tile .cr{font-size:14px;font-weight:600;color:var(--pine)}
+  @media (prefers-color-scheme: dark){ .count-tile .cr{color:#bcd8c2} }
+  .count-tile .cn{font-size:20px;font-family:var(--serif);color:var(--gold-ink);display:block;margin-top:2px}
+  @media (max-width:560px){ .count-grid{grid-template-columns:repeat(3,1fr)} .count-grid .count-tile:last-child{grid-column:2} }
+
+  /* library */
+  .lib-tools{position:sticky;top:76px;z-index:20;background:var(--bg);padding:14px 0 10px}
+  .lib-search{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+  .lib-search:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px var(--gold-soft)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 15px;cursor:pointer;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#f3efe2}
+  .lib-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0 8px}
+  .lib-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:var(--shadow-sm);width:100%}
+  .lib-card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+  .lib-card .lj{font-family:var(--jp);font-size:21px;font-weight:700;line-height:1.4;display:block}
+  .lib-card .lr{font-weight:600;color:var(--pine);font-size:14.5px;display:block;margin-top:4px}
+  @media (prefers-color-scheme: dark){ .lib-card .lr{color:#bcd8c2} }
+  .lib-card .le{font-size:15px;display:block;margin-top:2px}
+  .lib-card .lm{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--gold-soft);color:var(--gold-ink);border-radius:999px;padding:4px 10px}
+  .lib-empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+  .lib-count{color:var(--muted);font-size:14px;margin:6px 0 0}
+
+  /* footer / cta band */
+  .cta-band{margin:56px 0 0;background:var(--pine);color:#eef2e6;border-radius:20px;padding:34px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .cta-band h2{font-family:var(--serif);margin:0 0 6px;font-size:26px;color:#fff}
+  .cta-band p{margin:0;color:#cfdcc9;max-width:36em}
+  .cta-band .spacer{flex:1}
+  footer.site{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:14.5px}
+  footer.site .f-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  footer.site a{font-weight:600}
+  .view[hidden]{display:none!important}
+  .backlink{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;margin:26px 0 0;min-height:44px}
+  .lesson-nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+  @media (max-width:760px){
+    .hero-in{grid-template-columns:1fr;padding-top:40px}
+    .hero-art{max-width:420px}
+    .hero-ctas{padding-bottom:30px}
+    .who-grid,.steps{grid-template-columns:1fr}
+    .lib-grid{grid-template-columns:1fr}
+    .lib-tools{top:118px}
+    .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:0 0 auto}
+    .module-row{padding:16px}
+    .brand-sub{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand-wrap">
+      <button type="button" class="brand" id="brand-btn" aria-haspopup="true" aria-expanded="false" aria-controls="brand-menu">
+        <span class="brand-mark" lang="ja">あ</span>
+        <span>
+          <span class="brand-name">Nihongo Buddy</span><br />
+          <span class="brand-sub">A Peakademy School</span>
+        </span>
+        <span class="brand-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="brand-menu" id="brand-menu" hidden>
+        <button type="button" class="bm-item plain" data-nav="home">Home</button>
+        <div class="bm-sep"></div>
+        <button type="button" class="bm-item" data-nav="m1"><span class="bm-num">1</span>Survival Basics</button>
+        <button type="button" class="bm-item" data-nav="m2"><span class="bm-num">2</span>Numbers &amp; Money</button>
+        <button type="button" class="bm-item" data-nav="m3"><span class="bm-num">3</span>Days &amp; Time</button>
+        <button type="button" class="bm-item" data-nav="m4"><span class="bm-num">4</span>Trains &amp; Transport</button>
+        <button type="button" class="bm-item" data-nav="m5"><span class="bm-num">5</span>Konbini &amp; Restaurants</button>
+        <button type="button" class="bm-item" data-nav="m6"><span class="bm-num">6</span>Work &amp; School</button>
+        <button type="button" class="bm-item" data-nav="m7"><span class="bm-num">7</span>City Hall &amp; Daily Life</button>
+        <button type="button" class="bm-item" data-nav="m8"><span class="bm-num">8</span>Health &amp; Emergencies</button>
+        <button type="button" class="bm-item" data-nav="m9"><span class="bm-num">9</span>Home &amp; Neighbourhood</button>
+        <button type="button" class="bm-item" data-nav="m10"><span class="bm-num">10</span>Directions &amp; Places</button>
+        <button type="button" class="bm-item" data-nav="m11"><span class="bm-num">11</span>Shopping &amp; Services</button>
+        <button type="button" class="bm-item" data-nav="m12"><span class="bm-num">12</span>Social &amp; Feelings</button>
+        <button type="button" class="bm-item" data-nav="m13"><span class="bm-num">13</span>Past &amp; Plans</button>
+        <button type="button" class="bm-item" data-nav="m14"><span class="bm-num">14</span>Wants &amp; Opinions</button>
+        <button type="button" class="bm-item" data-nav="m15"><span class="bm-num">15</span>Requests &amp; Permission</button>
+        <button type="button" class="bm-item" data-nav="m16"><span class="bm-num">16</span>Making Plans Together</button>
+        <div class="bm-sep"></div>
+        <button type="button" class="bm-item plain" data-nav="basic">Basic Library — 24 starter phrases</button>
+        <button type="button" class="bm-item plain" data-nav="library">Phrase Library — all 129 phrases</button>
+      </div>
+    </div>
+    <nav class="mainnav" aria-label="Main">
+      <button type="button" data-nav="home">Home</button>
+      <button type="button" data-nav="m1">Module 1</button>
+      <button type="button" data-nav="m2">Module 2</button>
+      <button type="button" data-nav="m3">Module 3</button>
+      <button type="button" data-nav="m4">Module 4</button>
+      <button type="button" data-nav="m5">Module 5</button>
+      <button type="button" data-nav="m6">Module 6</button>
+      <button type="button" data-nav="m7">Module 7</button>
+      <button type="button" data-nav="m8">Module 8</button>
+      <button type="button" data-nav="m9">Module 9</button>
+      <button type="button" data-nav="m10">Module 10</button>
+      <button type="button" data-nav="m11">Module 11</button>
+      <button type="button" data-nav="m12">Module 12</button>
+      <button type="button" data-nav="m13">Module 13</button>
+      <button type="button" data-nav="m14">Module 14</button>
+      <button type="button" data-nav="m15">Module 15</button>
+      <button type="button" data-nav="m16">Module 16</button>
+      <button type="button" data-nav="basic">Basic Library</button>
+      <button type="button" data-nav="library">Phrase Library</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="view-home" class="view">
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <p class="jp-line" lang="ja">こんにちは！いっしょに べんきょうしましょう。</p>
+        <h1>Speak Japanese —<br /><span class="gold">one phrase a day.</span></h1>
+        <p class="lede">Easy, polite Japanese for real life in Japan — at work, at the konbini, on the train, at city hall. One simple phrase a day, with the Japanese, the romaji, the meaning, and exactly when to use it.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-gold" data-nav="m1">Start Module 1 — Survival Basics</button>
+          <button type="button" class="btn btn-ghost" data-nav="library">Browse the Phrase Library</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 240" role="img" aria-label="">
+          <circle cx="330" cy="52" r="30" fill="#cfa64a"/>
+          <path d="M20 240 L170 84 Q196 56 214 84 L268 150 L318 108 L400 240 Z" fill="#0d2f25"/>
+          <path d="M170 84 Q196 56 214 84 L232 112 Q214 100 196 112 Q178 100 158 112 Z" fill="#f3efe2"/>
+          <path d="M0 240 H420 V226 Q320 210 210 224 Q100 236 0 224 Z" fill="#082218"/>
+          <g fill="#e8a7b8">
+            <circle cx="52" cy="150" r="5"/><circle cx="76" cy="128" r="4"/><circle cx="38" cy="118" r="4"/>
+            <circle cx="368" cy="168" r="5"/><circle cx="392" cy="146" r="4"/><circle cx="352" cy="140" r="3.5"/>
+            <circle cx="110" cy="168" r="3.5"/><circle cx="300" cy="196" r="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stats-in">
+        <div class="stat"><b>129</b><span>lessons live now</span></div>
+        <div class="stat"><b>24</b><span>phrases in the Basic Library</span></div>
+        <div class="stat"><b>16</b><span>modules on the course map</span></div>
+        <div class="stat"><b>1</b><span>phrase a day — that's the method</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block" aria-labelledby="who-h">
+      <p class="kicker">Who it's for</p>
+      <h2 class="sec" id="who-h">Made for life in Japan</h2>
+      <p class="sec-lede">Nihongo Buddy is for Filipinos and other foreigners living and working in Japan. Lessons are in English, and every example comes from the day you actually live here — not from a textbook.</p>
+      <div class="who-grid">
+        <div class="who-card">
+          <span class="jp-chip" lang="ja">しごと — work</span>
+          <h3>At work</h3>
+          <p>Greet your team properly in the morning, thank people the polite way, and say "I don't understand" without stress — the phrases Japanese workplaces run on.</p>
+        </div>
+        <div class="who-card">
+          <span class="jp-chip" lang="ja">まいにち — every day</span>
+          <h3>Out and about</h3>
+          <p>Ask prices at the shop, pay by card at the register, find the station and the toilet, and get your change — small phrases that unlock the whole day.</p>
+        </div>
+        <div class="who-card">
+          <span class="jp-chip" lang="ja">あんしん — peace of mind</span>
+          <h3>When you're stuck</h3>
+          <p>Ask someone to speak slowly, say it once more, or help you — and know the one emergency phrase, <span lang="ja">助けてください</span>, if you ever need it fast.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="map-h">
+      <p class="kicker">The course</p>
+      <h2 class="sec" id="map-h">Your course map — start here</h2>
+      <p class="sec-lede">Sixteen modules, in order, from your first morning greeting to making plans with friends. All sixteen modules and the 24-phrase Basic Library are ready now — the full course, start to finish.</p>
+      <div class="module-list" id="course-map"></div>
+    </section>
+
+    <section class="block" aria-labelledby="how-h">
+      <p class="kicker">How to study</p>
+      <h2 class="sec" id="how-h">One phrase a day. That's it.</h2>
+      <p class="sec-lede">No grammar drills, no long lists to memorise. The same method as the Nihongo Buddy Facebook Page — small, daily, and used in real life the same day you learn it.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Learn today's phrase</h3><p>Read the Japanese, the romaji, and the meaning. Tap the speaker button to hear how it sounds.</p></div>
+        <div class="step"><span class="n">2</span><h3>Say it out loud 3 times</h3><p>Every lesson card has a practice counter. Say the phrase out loud — <span class="jp" lang="ja">ゆっくり</span> (slowly) is fine — three times.</p></div>
+        <div class="step"><span class="n">3</span><h3>Use it today</h3><p>Each card shows a real moment to use it — at work, in a shop, on the street. One real use beats ten repeats.</p></div>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <div>
+        <h2>New here? Start with Day 1.</h2>
+        <p><span lang="ja">おはようございます</span> — the polite good morning you'll use at work every single day. Seven phrases in Module 1 will carry your first week in Japan.</p>
+      </div>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-gold" data-nav="m1">Go to Module 1</button>
+      <a class="btn btn-ghost fb-link" href="#" target="_blank" rel="noopener">Follow on Facebook</a>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 1 ================= -->
+<main id="view-m1" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 1 — Survival Basics</h2>
+      <span class="week">Week 1 · Days 1–7</span>
+    </div>
+    <p class="sec-lede">The seven phrases that carry your first week in Japan. Learn one a day, say it out loud three times, then use it for real.</p>
+    <div class="cards" id="cards-m1"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m2">Next: Module 2 — Numbers &amp; Money</button>
+      <button type="button" class="btn btn-ghost" style="color:var(--pine);border-color:var(--line)" data-nav="library">See all phrases in the Library</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 2 ================= -->
+<main id="view-m2" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 2 — Numbers &amp; Money</h2>
+      <span class="week">Week 2 · Days 8–14</span>
+    </div>
+    <p class="sec-lede">Count to ten, name the big prices, pay by card, and understand your change. Everything you need at the register.</p>
+    <div class="cards" id="cards-m2"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m1">Back: Module 1 — Survival Basics</button>
+      <button type="button" class="btn btn-pine" data-nav="m3">Next: Module 3 — Days &amp; Time</button>
+      <button type="button" class="btn btn-ghost" style="color:var(--pine);border-color:var(--line)" data-nav="basic">Open the Basic Library lessons</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 3 ================= -->
+<main id="view-m3" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 3 — Days &amp; Time</h2>
+      <span class="week">Week 3 · Days 15–21</span>
+    </div>
+    <p class="sec-lede">Talk about today, tomorrow, and next week — and read the days on any schedule, clinic board, or shift roster.</p>
+    <div class="cards" id="cards-m3"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m2">Back: Module 2 — Numbers &amp; Money</button>
+      <button type="button" class="btn btn-pine" data-nav="m4">Next: Module 4 — Trains &amp; Transport</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 4 ================= -->
+<main id="view-m4" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 4 — Trains &amp; Transport</h2>
+      <span class="week">Week 4 · Days 22–28</span>
+    </div>
+    <p class="sec-lede">Tickets, platforms, transfers, and the crowded-train phrases that get you home.</p>
+    <div class="cards" id="cards-m4"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m3">Back: Module 3 — Days &amp; Time</button>
+      <button type="button" class="btn btn-pine" data-nav="m5">Next: Module 5 — Konbini &amp; Restaurants</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 5 ================= -->
+<main id="view-m5" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 5 — Konbini &amp; Restaurants</h2>
+      <span class="week">Week 5 · Days 29–35</span>
+    </div>
+    <p class="sec-lede">What the staff say to you, and what to say back — bags, warm bentos, menus, and the check.</p>
+    <div class="cards" id="cards-m5"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m4">Back: Module 4 — Trains &amp; Transport</button>
+      <button type="button" class="btn btn-pine" data-nav="m6">Next: Module 6 — Work &amp; School</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 6 ================= -->
+<main id="view-m6" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 6 — Work &amp; School</h2>
+      <span class="week">Week 6 · Days 36–42</span>
+    </div>
+    <p class="sec-lede">The phrases that make work in Japan smooth — the all-purpose greeting, leaving first, asking for a day off, and doing your best.</p>
+    <div class="cards" id="cards-m6"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m5">Back: Module 5 — Konbini &amp; Restaurants</button>
+      <button type="button" class="btn btn-pine" data-nav="m7">Next: Module 7 — City Hall &amp; Daily Life</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 7 ================= -->
+<main id="view-m7" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 7 — City Hall &amp; Daily Life</h2>
+      <span class="week">Week 7 · Days 43–49</span>
+    </div>
+    <p class="sec-lede">City hall without the stress — forms, certificates, address changes, counters, and appointments.</p>
+    <div class="cards" id="cards-m7"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m6">Back: Module 6 — Work &amp; School</button>
+      <button type="button" class="btn btn-pine" data-nav="m8">Next: Module 8 — Health &amp; Emergencies</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 8 ================= -->
+<main id="view-m8" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 8 — Health &amp; Emergencies</h2>
+      <span class="week">Week 8 · Days 50–56</span>
+    </div>
+    <p class="sec-lede">When you are unwell or it is urgent — symptoms, the pharmacy, the hospital, and the emergency numbers.</p>
+    <div class="cards" id="cards-m8"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m7">Back: Module 7 — City Hall &amp; Daily Life</button>
+      <button type="button" class="btn btn-pine" data-nav="m9">Next: Module 9 — Home &amp; Neighbourhood</button>
+      <button type="button" class="btn btn-pine" data-nav="library">See all phrases in the Library</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 9 ================= -->
+<main id="view-m9" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 9 — Home &amp; Neighbourhood</h2>
+      <span class="week">Week 9 · Days 57–63</span>
+    </div>
+    <p class="sec-lede">Garbage sorting, missed deliveries, and the phrases your first months in a Japanese home demand.</p>
+    <div class="cards" id="cards-m9"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m8">Back: Module 8 — Health &amp; Emergencies</button>
+      <button type="button" class="btn btn-pine" data-nav="m10">Next: Module 10 — Directions &amp; Places</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 10 ================= -->
+<main id="view-m10" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 10 — Directions &amp; Places</h2>
+      <span class="week">Week 10 · Days 64–70</span>
+    </div>
+    <p class="sec-lede">Left, right, straight ahead — and asking how far things are and how long they take.</p>
+    <div class="cards" id="cards-m10"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m9">Back: Module 9 — Home &amp; Neighbourhood</button>
+      <button type="button" class="btn btn-pine" data-nav="m11">Next: Module 11 — Shopping &amp; Services</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 11 ================= -->
+<main id="view-m11" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 11 — Shopping &amp; Services</h2>
+      <span class="week">Week 11 · Days 71–77</span>
+    </div>
+    <p class="sec-lede">Sizes and colours, just looking, changing money, and getting a haircut.</p>
+    <div class="cards" id="cards-m11"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m10">Back: Module 10 — Directions &amp; Places</button>
+      <button type="button" class="btn btn-pine" data-nav="m12">Next: Module 12 — Social &amp; Feelings</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 12 ================= -->
+<main id="view-m12" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 12 — Social &amp; Feelings</h2>
+      <span class="week">Week 12 · Days 78–84</span>
+    </div>
+    <p class="sec-lede">Your full self-introduction, plus the feeling words that start real conversations.</p>
+    <div class="cards" id="cards-m12"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m11">Back: Module 11 — Shopping &amp; Services</button>
+      <button type="button" class="btn btn-pine" data-nav="m13">Next: Module 13 — Past &amp; Plans</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 13 ================= -->
+<main id="view-m13" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 13 — Past &amp; Plans</h2>
+      <span class="week">Week 13 · Days 85–91</span>
+    </div>
+    <p class="sec-lede">Talk about yesterday and tomorrow — the past tense, 'already', 'not yet', and your plans.</p>
+    <div class="cards" id="cards-m13"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m12">Back: Module 12 — Social &amp; Feelings</button>
+      <button type="button" class="btn btn-pine" data-nav="m14">Next: Module 14 — Wants &amp; Opinions</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 14 ================= -->
+<main id="view-m14" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 14 — Wants &amp; Opinions</h2>
+      <span class="week">Week 14 · Days 92–98</span>
+    </div>
+    <p class="sec-lede">Say what you want to do, what you want to have, what you like — and give your reasons.</p>
+    <div class="cards" id="cards-m14"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m13">Back: Module 13 — Past &amp; Plans</button>
+      <button type="button" class="btn btn-pine" data-nav="m15">Next: Module 15 — Requests &amp; Permission</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 15 ================= -->
+<main id="view-m15" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 15 — Requests &amp; Permission</h2>
+      <span class="week">Week 15 · Days 99–105</span>
+    </div>
+    <p class="sec-lede">Ask politely for anything — and check before you act: the request and permission patterns.</p>
+    <div class="cards" id="cards-m15"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m14">Back: Module 14 — Wants &amp; Opinions</button>
+      <button type="button" class="btn btn-pine" data-nav="m16">Next: Module 16 — Making Plans Together</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 16 ================= -->
+<main id="view-m16" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 16 — Making Plans Together</h2>
+      <span class="week">Week 16 · Days 106–112</span>
+    </div>
+    <p class="sec-lede">Invite people, set a time and a place, and look forward to it — conversation, complete.</p>
+    <div class="cards" id="cards-m16"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m15">Back: Module 15 — Requests &amp; Permission</button>
+      <button type="button" class="btn btn-pine" data-nav="library">See all phrases in the Library</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= BASIC LIBRARY ================= -->
+<main id="view-basic" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Basic Library — Phrases 8–24</h2>
+      <span class="week">17 extra starter phrases</span>
+    </div>
+    <p class="sec-lede">The rest of the 24-phrase Basic Library (phrases 1–7 are Module 1). Greetings for every time of day, meeting people, and the questions that get you un-lost. Binge them, or pick the one you need today.</p>
+    <div class="cards" id="cards-basic"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m1">Module 1 — Survival Basics</button>
+      <button type="button" class="btn btn-pine" data-nav="m2">Module 2 — Numbers &amp; Money</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= PHRASE LIBRARY ================= -->
+<main id="view-library" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Phrase Library</h2>
+      <span class="week">Every phrase, one place</span>
+    </div>
+    <p class="sec-lede" style="margin-bottom:4px">All 129 lessons — all sixteen modules plus the Basic Library. Filter by module or search in Japanese, romaji, or English. Tap any phrase to open its full lesson.</p>
+    <div class="lib-tools">
+      <label class="sr-only" for="lib-search" style="position:absolute;left:-9999px">Search phrases</label>
+      <input class="lib-search" id="lib-search" type="search" placeholder="Search — try “thank”, “ikura”, or ありがとう" autocomplete="off" />
+      <div class="chips" role="group" aria-label="Filter by module">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All phrases</button>
+        <button type="button" class="chip" data-filter="m1" aria-pressed="false">Module 1 · Survival Basics</button>
+        <button type="button" class="chip" data-filter="basic" aria-pressed="false">Basic Library</button>
+        <button type="button" class="chip" data-filter="m2" aria-pressed="false">Module 2 · Numbers &amp; Money</button>
+        <button type="button" class="chip" data-filter="m3" aria-pressed="false">Module 3 · Days &amp; Time</button>
+        <button type="button" class="chip" data-filter="m4" aria-pressed="false">Module 4 · Trains &amp; Transport</button>
+        <button type="button" class="chip" data-filter="m5" aria-pressed="false">Module 5 · Konbini &amp; Restaurants</button>
+        <button type="button" class="chip" data-filter="m6" aria-pressed="false">Module 6 · Work &amp; School</button>
+        <button type="button" class="chip" data-filter="m7" aria-pressed="false">Module 7 · City Hall &amp; Daily Life</button>
+        <button type="button" class="chip" data-filter="m8" aria-pressed="false">Module 8 · Health &amp; Emergencies</button>
+        <button type="button" class="chip" data-filter="m9" aria-pressed="false">Module 9 · Home &amp; Neighbourhood</button>
+        <button type="button" class="chip" data-filter="m10" aria-pressed="false">Module 10 · Directions &amp; Places</button>
+        <button type="button" class="chip" data-filter="m11" aria-pressed="false">Module 11 · Shopping &amp; Services</button>
+        <button type="button" class="chip" data-filter="m12" aria-pressed="false">Module 12 · Social &amp; Feelings</button>
+        <button type="button" class="chip" data-filter="m13" aria-pressed="false">Module 13 · Past &amp; Plans</button>
+        <button type="button" class="chip" data-filter="m14" aria-pressed="false">Module 14 · Wants &amp; Opinions</button>
+        <button type="button" class="chip" data-filter="m15" aria-pressed="false">Module 15 · Requests &amp; Permission</button>
+        <button type="button" class="chip" data-filter="m16" aria-pressed="false">Module 16 · Making Plans Together</button>
+      </div>
+      <p class="lib-count" id="lib-count" aria-live="polite"></p>
+    </div>
+    <div class="lib-grid" id="lib-grid"></div>
+    <div class="lib-empty" id="lib-empty" hidden>No phrases match that search yet. Try a shorter word — or browse “All phrases”.</div>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer class="site">
+    <div class="f-row">
+      <span><strong style="font-family:var(--serif)">Nihongo Buddy</strong> — a school of <a href="https://peakademy.com" target="_blank" rel="noopener">Peakademy</a></span>
+      <span aria-hidden="true">·</span>
+      <a href="https://peakademy.com" target="_blank" rel="noopener">peakademy.com</a>
+      <span aria-hidden="true">·</span>
+      <a class="fb-link" href="#" target="_blank" rel="noopener">Nihongo Buddy on Facebook</a>
+      <span aria-hidden="true">·</span>
+      <span>Speak Japanese — one phrase a day.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* Facebook Page link — assembled at runtime from small pieces (share-safety rule). */
+var FB_URL = "https://www.facebook.com/profile.php?id=" + ["615","9704","7599","732"].join("");
+var fbLinks = document.querySelectorAll(".fb-link");
+for (var i = 0; i < fbLinks.length; i++){ fbLinks[i].href = FB_URL; }
+
+/* ---------------- Lesson data (verified Nihongo Buddy Page material) ---------------- */
+var M1 = [
+ {n:1, jp:"おはようございます", ro:"Ohayou gozaimasu", en:"Good morning (polite)", use:"At work in the morning; use until about 10–11am, and when you arrive at work even later."},
+ {n:2, jp:"ありがとうございます", ro:"Arigatou gozaimasu", en:"Thank you very much", use:"Polite for work and strangers; short “arigatou” is enough for friends. Say it with a small bow."},
+ {n:3, jp:"すみません", ro:"Sumimasen", en:"Excuse me / I'm sorry", use:"Three jobs in one word: call staff in a restaurant, apologize lightly, even say thanks when someone helps you."},
+ {n:4, jp:"お願いします", ro:"Onegaishimasu", en:"Please", use:"The polite way to ask for anything."},
+ {n:5, jp:"わかりません", ro:"Wakarimasen", en:"I don't understand", use:"Pair it with “Sumimasen, wakarimasen” and people will slow down and help."},
+ {n:6, jp:"いくらですか？", ro:"Ikura desu ka?", en:"How much is it?", use:"Point, smile, and ask when shopping in Japan."},
+ {n:7, jp:"英語は話せますか？", ro:"Eigo wa hanasemasu ka?", en:"Can you speak English?", use:"Your backup question when you are stuck."}
+];
+var BASIC = [
+ {n:8, jp:"こんにちは", ro:"Konnichiwa", en:"Hello / Good afternoon", use:"The daytime greeting, from late morning until late afternoon."},
+ {n:9, jp:"こんばんは", ro:"Konbanwa", en:"Good evening", use:"The evening greeting — use it from early evening on, when you meet or arrive somewhere at night."},
+ {n:10, jp:"おやすみなさい", ro:"Oyasuminasai", en:"Good night", use:"Before bed — say it at home, or to people you're staying with, when the day is done."},
+ {n:11, jp:"さようなら", ro:"Sayounara", en:"Goodbye", use:"A formal, final farewell — for when you won't see someone for a long time. It is not the everyday “bye”: friends just say “Jaa ne”."},
+ {n:12, jp:"初めまして", ro:"Hajimemashite", en:"Nice to meet you", use:"Only the FIRST time you meet someone. Add a small bow."},
+ {n:13, jp:"よろしくお願いします", ro:"Yoroshiku onegaishimasu", en:"Please treat me well", use:"Say it right after Hajimemashite — Japan's magic meeting phrase."},
+ {n:14, jp:"はい", ro:"Hai", en:"Yes", use:"Simple and polite; nodding while you say it is natural."},
+ {n:15, jp:"いいえ", ro:"Iie", en:"No", use:"Polite and clear; soften it with a small hand wave if you like."},
+ {n:16, jp:"ごめんなさい", ro:"Gomennasai", en:"I'm sorry", use:"A sincere “I'm sorry” for a real mistake you made. For a light bump or a small favour, Sumimasen (Module 1) is the everyday choice."},
+ {n:17, jp:"大丈夫です", ro:"Daijoubu desu", en:"It's okay / I'm okay", use:"Reassure anyone: no problem, I'm fine, it's all good. It is also the polite “no thanks” — say it when a shop offers a bag or anything else you don't need."},
+ {n:18, jp:"わかります", ro:"Wakarimasu", en:"I understand", use:"The partner of Wakarimasen — now you DO understand."},
+ {n:19, jp:"もう一度お願いします", ro:"Mou ichido onegaishimasu", en:"Once more, please", use:"Didn't catch it? Ask them to say it one more time."},
+ {n:20, jp:"ゆっくりお願いします", ro:"Yukkuri onegaishimasu", en:"Slowly, please", use:"Ask anyone to speak slowly — people are happy to help."},
+ {n:21, jp:"これをください", ro:"Kore wo kudasai", en:"This one, please", use:"Point at what you want in any shop: Kore wo kudasai."},
+ {n:22, jp:"トイレはどこですか？", ro:"Toire wa doko desu ka?", en:"Where is the toilet?", use:"Essential anywhere; staff will point the way."},
+ {n:23, jp:"駅はどこですか？", ro:"Eki wa doko desu ka?", en:"Where is the station?", use:"Lost? This question plus a smile gets you directions."},
+ {n:24, jp:"助けてください", ro:"Tasukete kudasai", en:"Please help me", use:"Your emergency phrase — say it clearly when you need help fast. In a real emergency, shout the short form: “Tasukete!”"}
+];
+var NUMBERS = [
+ {jp:"いち", ro:"ichi", num:"1"}, {jp:"に", ro:"ni", num:"2"}, {jp:"さん", ro:"san", num:"3"},
+ {jp:"よん", ro:"yon", num:"4"}, {jp:"ご", ro:"go", num:"5"}, {jp:"ろく", ro:"roku", num:"6"},
+ {jp:"なな", ro:"nana", num:"7"}, {jp:"はち", ro:"hachi", num:"8"}, {jp:"きゅう", ro:"kyuu", num:"9"},
+ {jp:"じゅう", ro:"juu", num:"10"}
+];
+var M2 = [
+ {n:8, day:true, jp:"いち 〜 じゅう", ro:"Ichi … juu", en:"Counting 1–10", use:"Count things, people, and items out loud — your first ten numbers, one tile at a time. Note: 4 and 7 have second readings — shi and shichi — which you will still hear (shichi-ji = 7 o'clock); yon and nana are always safe to say.", count:true},
+ {n:9, day:true, jp:"ひゃくえん", ro:"Hyaku en", en:"100 yen", use:"The 100-yen coin — you will hear “hyaku en” in prices all day."},
+ {n:10, day:true, jp:"せんえん", ro:"Sen en", en:"1,000 yen", use:"The 1,000-yen bill — the note you will hand over most."},
+ {n:11, day:true, jp:"いちまんえん", ro:"Ichi man en", en:"10,000 yen", use:"The biggest bill; remember hyaku (hundred) → sen (thousand) → man (ten thousand). Japan redesigned its banknotes in 2024 — old and new notes both work."},
+ {n:12, day:true, jp:"おつり", ro:"Otsuri", en:"Your change", use:"The money handed back when you pay — staff may say “Otsuri desu” = here is your change."},
+ {n:13, day:true, jp:"カードでお願いします", ro:"Kaado de onegaishimasu", en:"By card, please", use:"Say it at the register to pay by card."},
+ {n:14, day:true, jp:"ぜんぶでいくらですか？", ro:"Zenbu de ikura desu ka?", en:"How much is it altogether?", use:"Builds on Module 1's Ikura desu ka — ask it when everything is on the counter."}
+];
+var DAYS = [
+ {jp:"月曜日", ro:"Getsuyoubi", num:"Mon"}, {jp:"火曜日", ro:"Kayoubi", num:"Tue"}, {jp:"水曜日", ro:"Suiyoubi", num:"Wed"},
+ {jp:"木曜日", ro:"Mokuyoubi", num:"Thu"}, {jp:"金曜日", ro:"Kin'youbi", num:"Fri"}, {jp:"土曜日", ro:"Doyoubi", num:"Sat"},
+ {jp:"日曜日", ro:"Nichiyoubi", num:"Sun"}
+];
+var M3 = [
+ {n:15, day:true, jp:"きょう", ro:"Kyou", en:"Today", use:"The starting point for every plan: “Kyou wa…” = “Today, …”. Japan writes dates year/month/day, so today's date looks like 2026年12月3日."},
+ {n:16, day:true, jp:"あした", ro:"Ashita", en:"Tomorrow", use:"Check tomorrow's weather and trains with it: “Ashita wa ame desu” = tomorrow it will rain."},
+ {n:17, day:true, jp:"きのう", ro:"Kinou", en:"Yesterday", use:"For talking about what already happened: “Kinou wa samukatta” = yesterday was cold."},
+ {n:18, day:true, jp:"いま何時ですか？", ro:"Ima nanji desu ka?", en:"What time is it now?", use:"Trains and schedules use the 24-hour clock, but in conversation people answer the 12-hour way — “gozen” (AM) and “gogo” (PM) keep it clear."},
+ {n:19, day:true, jp:"月曜日 〜 日曜日", ro:"Getsuyoubi … Nichiyoubi", en:"The days of the week", use:"Every day ends in -youbi. Shops and clinics post their regular closing day by weekday — look for 定休日 (teikyuubi) signs with the weekday kanji.", days:true},
+ {n:20, day:true, jp:"来週", ro:"Raishuu", en:"Next week", use:"Pair it with a weekday: “Raishuu no getsuyoubi” = next Monday. Last week is 先週 (senshuu)."},
+ {n:21, day:true, jp:"週末", ro:"Shuumatsu", en:"The weekend", use:"Saturday and Sunday. “Shuumatsu wa yasumi desu” = I'm off this weekend."}
+];
+var M4 = [
+ {n:22, day:true, jp:"切符をください", ro:"Kippu wo kudasai", en:"A ticket, please", use:"Say it at a ticket window. Most riders now tap an IC card instead — Suica, ICOCA and the other major cards all work nationwide."},
+ {n:23, day:true, jp:"何番線ですか？", ro:"Nanbansen desu ka?", en:"Which platform is it?", use:"Ask station staff, or check the departure board — platforms are numbered, and the board shows your train's platform number."},
+ {n:24, day:true, jp:"次の電車は何時ですか？", ro:"Tsugi no densha wa nanji desu ka?", en:"What time is the next train?", use:"Train apps answer this too, but staff at the gate will always help — showing your destination on your phone works fine."},
+ {n:25, day:true, jp:"電車が遅れています", ro:"Densha ga okurete imasu", en:"The train is delayed", use:"You will hear this in station announcements when trains run late. If it makes you late for work, ask the station for a 遅延証明書 (chien shoumeisho) — a delay certificate for your employer."},
+ {n:26, day:true, jp:"ここで降ります", ro:"Koko de orimasu", en:"I'm getting off here", use:"Say it together with “Sumimasen” in a crowded train, so people can let you through to the door."},
+ {n:27, day:true, jp:"乗り換え", ro:"Norikae", en:"Transfer (change trains)", use:"Watch for this word on signs and in announcements when your trip needs a change of trains — follow your line's colour on the walls and floor."},
+ {n:28, day:true, jp:"タクシーを呼んでください", ro:"Takushii wo yonde kudasai", en:"Please call a taxi", use:"Ask at a hotel desk, a restaurant, or a station. Taxis also wait at station ranks — the back door opens by itself, so let the driver open it for you."}
+];
+var M5 = [
+ {n:29, day:true, jp:"いらっしゃいませ", ro:"Irasshaimase", en:"Welcome! (staff say this to you)", use:"Staff call this out when you enter a shop or restaurant. You don't say it back — a smile or a small nod is the reply."},
+ {n:30, day:true, jp:"袋はいりません", ro:"Fukuro wa irimasen", en:"I don't need a bag", use:"Most shops in Japan charge a few yen for a plastic bag now, so cashiers always ask. Decline with this — or accept with “Onegaishimasu”."},
+ {n:31, day:true, jp:"温めますか？", ro:"Atatamemasu ka?", en:"Shall I warm it up? (staff ask you)", use:"The konbini question about your bento. Answer “Onegaishimasu” for yes, or “Daijoubu desu” (Basic Library) for no thanks."},
+ {n:32, day:true, jp:"二人です", ro:"Futari desu", en:"Two people", use:"The answer when restaurant staff ask how many of you there are — holding up fingers helps too. One person is “Hitori desu”, three is “Sannin desu”."},
+ {n:33, day:true, jp:"メニューをください", ro:"Menyuu wo kudasai", en:"The menu, please", use:"Many places now order by QR code or ticket machine — but asking for the menu always works."},
+ {n:34, day:true, jp:"おすすめは何ですか？", ro:"Osusume wa nan desu ka?", en:"What do you recommend?", use:"The best question in any restaurant. When they point at the answer, order it with “Kore wo kudasai” (Basic Library)."},
+ {n:35, day:true, jp:"お会計をお願いします", ro:"Okaikei wo onegaishimasu", en:"The check, please", use:"In many restaurants you pay at the register by the door, not at the table — take the bill slip with you."}
+];
+var M6 = [
+ {n:36, day:true, jp:"お疲れ様です", ro:"Otsukaresama desu", en:"Thank you for your hard work", use:"THE workplace phrase — greeting, thanks, and goodbye at work, all in one. Say it when you arrive, when someone finishes a task, and when people leave."},
+ {n:37, day:true, jp:"お先に失礼します", ro:"Osaki ni shitsurei shimasu", en:"Excuse me for leaving first", use:"Say it when you leave the office before the others. The reply you will hear back is “Otsukaresama desu” (Day 36)."},
+ {n:38, day:true, jp:"休みを取りたいです", ro:"Yasumi wo toritai desu", en:"I'd like to take some time off", use:"For asking about a day off. Paid leave is called 有給 (yuukyuu): “Yuukyuu wo toritai desu” is the precise version."},
+ {n:39, day:true, jp:"会議は何時からですか？", ro:"Kaigi wa nanji kara desu ka?", en:"What time does the meeting start?", use:"“Kara” means “from” — the same pattern asks when anything starts: work, class, or your shift."},
+ {n:40, day:true, jp:"分かりました", ro:"Wakarimashita", en:"Understood / Got it", use:"The natural reply to instructions and explanations — the completed form of “Wakarimasu” (Basic Library)."},
+ {n:41, day:true, jp:"頑張ります", ro:"Ganbarimasu", en:"I'll do my best", use:"Say it when you are given a task. To cheer someone else on, say “Ganbatte kudasai” — please do your best."},
+ {n:42, day:true, jp:"教えてください", ro:"Oshiete kudasai", en:"Please teach me / tell me", use:"For anything you want shown or explained — a task at work, a word in class, or how something is done."}
+];
+var M7 = [
+ {n:43, day:true, jp:"手続きをしたいです", ro:"Tetsuzuki wo shitai desu", en:"I'd like to do a procedure", use:"The opener for almost any city hall visit — say it and staff will guide you from there. City hall is 市役所 (shiyakusho)."},
+ {n:44, day:true, jp:"住民票がほしいです", ro:"Juuminhyou ga hoshii desu", en:"I'd like a residence certificate", use:"The juuminhyou proves your address — jobs, banks, and licences ask for it. Bring your residence card; a small fee (usually a few hundred yen) applies."},
+ {n:45, day:true, jp:"書き方が分かりません", ro:"Kakikata ga wakarimasen", en:"I don't know how to fill this in", use:"Point at the form and say it — staff will walk you through it box by box. Asking for an English sample is fine too; many offices keep them."},
+ {n:46, day:true, jp:"住所変更をしたいです", ro:"Juusho henkou wo shitai desu", en:"I'd like to change my registered address", use:"When you move, register at your NEW city's office within 14 days of moving in — and bring the moving-out certificate from your old city."},
+ {n:47, day:true, jp:"窓口はどこですか？", ro:"Madoguchi wa doko desu ka?", en:"Where is the service counter?", use:"City halls and banks run on numbered windows — take a number ticket first, then watch the display for your number."},
+ {n:48, day:true, jp:"印鑑が必要ですか？", ro:"Inkan ga hitsuyou desu ka?", en:"Do I need a personal seal?", use:"The inkan (hanko) is still asked for on some forms, though signatures are accepted in more and more places. Asking first saves a second trip."},
+ {n:49, day:true, jp:"予約をしたいです", ro:"Yoyaku wo shitai desu", en:"I'd like to make an appointment", use:"Works at city hall, clinics, hair salons — anywhere with bookings. Say it, then name the day and time you want."}
+];
+var M8 = [
+ {n:50, day:true, jp:"気分が悪いです", ro:"Kibun ga warui desu", en:"I feel unwell", use:"The all-purpose “I feel sick”. At work, tell your boss early; at a clinic, it's your opening line."},
+ {n:51, day:true, jp:"頭が痛いです", ro:"Atama ga itai desu", en:"I have a headache", use:"The pattern is “[body part] ga itai desu”: お腹 (onaka, stomach), 歯 (ha, tooth), 喉 (nodo, throat). Pointing at the spot helps too."},
+ {n:52, day:true, jp:"熱があります", ro:"Netsu ga arimasu", en:"I have a fever", use:"Clinics take your temperature at reception — in Japan, 37.5°C and above counts as a fever."},
+ {n:53, day:true, jp:"薬局はどこですか？", ro:"Yakkyoku wa doko desu ka?", en:"Where is the pharmacy?", use:"A yakkyoku fills prescriptions; drugstores sell everyday medicine too. For prescriptions, bring your prescription slip and health insurance card."},
+ {n:54, day:true, jp:"病院に行きたいです", ro:"Byouin ni ikitai desu", en:"I want to go to a hospital", use:"For most illnesses, a small local clinic is faster than a big hospital — and large hospitals may charge an extra fee if you arrive without a referral letter."},
+ {n:55, day:true, jp:"アレルギーがあります", ro:"Arerugii ga arimasu", en:"I have an allergy", use:"Name it directly: “Tamago arerugii ga arimasu” = I have an egg allergy. Vital at restaurants and clinics."},
+ {n:56, day:true, jp:"救急車を呼んでください", ro:"Kyuukyuusha wo yonde kudasai", en:"Please call an ambulance", use:"Japan's emergency numbers: 119 for ambulance and fire, 110 for police. Calling is free — and ambulance rides are free in Japan."}
+];
+var M9 = [
+ {n:57, day:true, jp:"燃えるゴミ", ro:"Moeru gomi", en:"Burnable garbage", use:"Japan sorts garbage strictly, and every city has its own collection days. Burnables — kitchen scraps, paper, wood — go out on the morning of their set day, at your building's collection point."},
+ {n:58, day:true, jp:"燃えないゴミ", ro:"Moenai gomi", en:"Non-burnable garbage", use:"Cans, glass, and small metal — a different day from burnables. Wrap broken glass in paper and mark it われもの (waremono — breakable) so the collectors stay safe."},
+ {n:59, day:true, jp:"ゴミ置き場はどこですか？", ro:"Gomi okiba wa doko desu ka?", en:"Where is the garbage collection point?", use:"Ask this on moving-in day — every building has exactly one spot, and leaving bags anywhere else causes trouble with the neighbours."},
+ {n:60, day:true, jp:"再配達をお願いします", ro:"Saihaitatsu wo onegaishimasu", en:"Please redeliver it", use:"Missed a delivery? The slip in your door (不在票, fuzaihyou) carries a QR code and a phone number — use either to book a new time slot, often the same day."},
+ {n:61, day:true, jp:"宅配ボックスに入れてください", ro:"Takuhai bokkusu ni irete kudasai", en:"Please put it in the delivery box", use:"Many newer buildings have delivery boxes near the entrance. Online shops also let you choose delivery-box drop-off at checkout."},
+ {n:62, day:true, jp:"引っ越してきました", ro:"Hikkoshite kimashita", en:"I've just moved in", use:"The moving-in greeting for your new neighbours, said with a small bow. A tiny gift — soap or towels are the classic choices — makes it warmer."},
+ {n:63, day:true, jp:"鍵をなくしました", ro:"Kagi wo nakushimashita", en:"I've lost my key", use:"Tell your landlord or management company first. A locksmith (鍵屋, kagiya) can open the door, but expect an emergency call-out fee."}
+];
+var M10 = [
+ {n:64, day:true, jp:"右", ro:"Migi", en:"Right", use:"Directions word #1. In a taxi or with a friend: “Migi ni magatte kudasai” = please turn right."},
+ {n:65, day:true, jp:"左", ro:"Hidari", en:"Left", use:"Directions word #2: “Hidari ni magatte kudasai” = please turn left. Right and left together unlock every direction anyone gives you."},
+ {n:66, day:true, jp:"まっすぐ", ro:"Massugu", en:"Straight ahead", use:"“Massugu itte kudasai” = please go straight. Station directions pair it with a distance: “Massugu 100 meetoru” = 100 metres straight ahead."},
+ {n:67, day:true, jp:"ここから遠いですか？", ro:"Koko kara tooi desu ka?", en:"Is it far from here?", use:"The answer is often “Chikai desu” (it's near) — or a number of minutes, which is where Day 68 comes in."},
+ {n:68, day:true, jp:"歩いて何分かかりますか？", ro:"Aruite nanpun kakarimasu ka?", en:"How many minutes does it take on foot?", use:"Walking time is how Japan measures distance — property listings quote it: 駅まで徒歩5分 = a 5-minute walk from the station."},
+ {n:69, day:true, jp:"郵便局はどこですか？", ro:"Yuubinkyoku wa doko desu ka?", en:"Where is the post office?", use:"Post offices also run Japan Post Bank and sell stamps — one building, many errands."},
+ {n:70, day:true, jp:"近くにコンビニはありますか？", ro:"Chikaku ni konbini wa arimasu ka?", en:"Is there a convenience store nearby?", use:"The pattern “Chikaku ni ~ wa arimasu ka?” finds anything: swap in yakkyoku (pharmacy, Day 53) or ginkou (bank)."}
+];
+var M11 = [
+ {n:71, day:true, jp:"試着してもいいですか？", ro:"Shichaku shite mo ii desu ka?", en:"May I try this on?", use:"Fitting rooms are 試着室 (shichakushitsu). Staff may hand you a thin face cover to protect the clothes — that's normal in Japan; please use it."},
+ {n:72, day:true, jp:"もっと小さいサイズはありますか？", ro:"Motto chiisai saizu wa arimasu ka?", en:"Do you have a smaller size?", use:"The same pattern works for bigger (ookii) and cheaper: “Motto yasui no wa arimasu ka?” = do you have a cheaper one?"},
+ {n:73, day:true, jp:"色違いはありますか？", ro:"Iro chigai wa arimasu ka?", en:"Do you have a different colour?", use:"Shops will check the back room or another branch for you — asking is expected, never rude."},
+ {n:74, day:true, jp:"ちょっと見ているだけです", ro:"Chotto mite iru dake desu", en:"I'm just looking, thank you", use:"The polite shield when staff approach while you browse. Smile, say it, and browse in peace."},
+ {n:75, day:true, jp:"両替をお願いします", ro:"Ryougae wo onegaishimasu", en:"Please change this money", use:"At a bank or post office: break a big note into coins for the laundromat, or change money before a trip home."},
+ {n:76, day:true, jp:"髪を切ってください", ro:"Kami wo kitte kudasai", en:"Please cut my hair", use:"Add “mijikaku” (short): “Mijikaku kitte kudasai”. Barbers (床屋, tokoya) take walk-ins; salons prefer a booking (Day 49)."},
+ {n:77, day:true, jp:"予約を変更したいです", ro:"Yoyaku wo henkou shitai desu", en:"I'd like to change my reservation", use:"Plans change — this phrase plus the new day and time fixes bookings at clinics, salons, and restaurants."}
+];
+var M12 = [
+ {n:78, day:true, jp:"私の名前は〜です", ro:"Watashi no namae wa ~ desu", en:"My name is ~", use:"Say it with a small bow, right after Hajimemashite (Basic Library): “Watashi no namae wa Maria desu.”"},
+ {n:79, day:true, jp:"〜から来ました", ro:"~ kara kimashita", en:"I'm from ~", use:"The pattern is [country] kara kimashita: “Firipin kara kimashita” = I came from the Philippines. Swap in your own country."},
+ {n:80, day:true, jp:"日本語を勉強しています", ro:"Nihongo wo benkyou shite imasu", en:"I'm studying Japanese", use:"The ~te imasu pattern means an action in progress or a current habit. It also describes work: “Kaisha de hataraite imasu” = I work at a company."},
+ {n:81, day:true, jp:"趣味は〜です", ro:"Shumi wa ~ desu", en:"My hobby is ~", use:"Easy answers: 音楽 (ongaku, music), 映画 (eiga, movies), 料理 (ryouri, cooking): “Shumi wa ryouri desu.”"},
+ {n:82, day:true, jp:"楽しいです", ro:"Tanoshii desu", en:"It's fun / I'm having fun", use:"The past form is tanoshikatta desu: “Kinou wa tanoshikatta desu” = yesterday was fun. Past-tense lessons start at Day 85."},
+ {n:83, day:true, jp:"うれしいです", ro:"Ureshii desu", en:"I'm happy / I'm glad", use:"Say it when someone helps you, invites you, or gives you good news — warmer than arigatou alone."},
+ {n:84, day:true, jp:"疲れました", ro:"Tsukaremashita", en:"I'm tired", use:"The end-of-day word. To a coworker it's friendly — the reply is usually “Otsukaresama desu” (Day 36)."}
+];
+var M13 = [
+ {n:85, day:true, jp:"昨日、映画を見ました", ro:"Kinou, eiga wo mimashita", en:"Yesterday, I watched a movie", use:"Your first past-tense pattern: ~mashita = did. Mimashita is the past of mimasu (to watch). Swap the activity: “Ryouri shimashita” = I cooked."},
+ {n:86, day:true, jp:"もう食べました", ro:"Mou tabemashita", en:"I've already eaten", use:"“Mou” = already. The question form “Mou tabemashita ka?” is how people ask whether you have eaten yet."},
+ {n:87, day:true, jp:"まだ食べていません", ro:"Mada tabete imasen", en:"I haven't eaten yet", use:"The partner of Day 86: “mada ~te imasen” = haven't done it yet. Essential at work: “Mada owatte imasen” = I haven't finished yet."},
+ {n:88, day:true, jp:"先週、友達に会いました", ro:"Senshuu, tomodachi ni aimashita", en:"Last week, I met a friend", use:"“Ni aimasu” = to meet a person. This pattern covers weekends, trips home, and family visits."},
+ {n:89, day:true, jp:"明日、買い物に行きます", ro:"Ashita, kaimono ni ikimasu", en:"Tomorrow, I'm going shopping", use:"Japanese uses the same verb form for plans and habits — the time word (ashita, raishuu) carries the “will”. “Kaimono ni ikimasu” = go shopping."},
+ {n:90, day:true, jp:"来月、国に帰ります", ro:"Raigetsu, kuni ni kaerimasu", en:"Next month, I'm going back to my country", use:"For the big home visit. “Kuni ni kaerimasu” = return to my country — every foreign resident in Japan says this one with feeling."},
+ {n:91, day:true, jp:"週末は何をしましたか？", ro:"Shuumatsu wa nani wo shimashita ka?", en:"What did you do on the weekend?", use:"THE Monday-morning small-talk question at work. Answer with any pattern from Days 85–88 — instant conversation."}
+];
+var M14 = [
+ {n:92, day:true, jp:"水が飲みたいです", ro:"Mizu ga nomitai desu", en:"I want to drink some water", use:"The ~tai pattern = I want to (do). Nomitai comes from nomimasu (to drink). One pattern, endless uses: “Ikitai” = I want to go."},
+ {n:93, day:true, jp:"新しい靴がほしいです", ro:"Atarashii kutsu ga hoshii desu", en:"I want new shoes", use:"For wanting THINGS, use hoshii (not tai): [thing] ga hoshii desu. “Atarashii sumaho ga hoshii desu” = I want a new phone."},
+ {n:94, day:true, jp:"日本に住みたいです", ro:"Nihon ni sumitai desu", en:"I want to live in Japan", use:"Tai works with any action: sumitai (live), hatarakitai (work), tabetai (eat). Your goals, in one pattern."},
+ {n:95, day:true, jp:"私は寿司が好きです", ro:"Watashi wa sushi ga suki desu", en:"I like sushi", use:"Likes take “ga suki desu”. The strong version is 大好き (daisuki) = I love it."},
+ {n:96, day:true, jp:"野菜は苦手です", ro:"Yasai wa nigate desu", en:"I'm not good with vegetables", use:"Nigate = my weak point — the soft, polite way to decline a food or an activity, without a hard “I hate it” (kirai)."},
+ {n:97, day:true, jp:"私はそう思います", ro:"Watashi wa sou omoimasu", en:"I think so", use:"“~to omoimasu” = I think that ~. “Ashita wa hareru to omoimasu” = I think it will be fine tomorrow."},
+ {n:98, day:true, jp:"寒いから、コートが要ります", ro:"Samui kara, kooto ga irimasu", en:"Because it's cold, I need a coat", use:"“Kara” after a clause = because. Reason first, result second — the opposite order from English “because”."}
+];
+var M15 = [
+ {n:99, day:true, jp:"ちょっと待ってください", ro:"Chotto matte kudasai", en:"Please wait a moment", use:"The softener “chotto” makes any request gentler. You will hear this phrase many times a day in Japan."},
+ {n:100, day:true, jp:"窓を開けてください", ro:"Mado wo akete kudasai", en:"Please open the window", use:"The ~te kudasai pattern turns any verb into a polite request: akete (open), shimete (close), misete (show me)."},
+ {n:101, day:true, jp:"ここに名前を書いてください", ro:"Koko ni namae wo kaite kudasai", en:"Please write your name here", use:"City hall, banks, clinics — staff say this exact sentence to you at counters every day. Now it works both ways."},
+ {n:102, day:true, jp:"写真を撮ってもいいですか？", ro:"Shashin wo totte mo ii desu ka?", en:"May I take a photo?", use:"The ~te mo ii desu ka pattern = may I ~? Ask before photographing people, shop interiors, and shrine grounds."},
+ {n:103, day:true, jp:"ここで食べてもいいですか？", ro:"Koko de tabete mo ii desu ka?", en:"May I eat here?", use:"Trains and waiting rooms have their own rules — asking first is always safe. Same pattern: “Denwa shite mo ii desu ka?” = may I make a call?"},
+ {n:104, day:true, jp:"触らないでください", ro:"Sawaranaide kudasai", en:"Please don't touch", use:"The ~naide kudasai pattern = please don't ~. Sawaranaide appears on signs in museums and shops across Japan."},
+ {n:105, day:true, jp:"写真を撮らないでください", ro:"Shashin wo toranaide kudasai", en:"Please don't take photos", use:"No-photo signs say 撮影禁止 (satsuei kinshi). This sentence is the spoken version — and how you ask others, politely."}
+];
+var M16 = [
+ {n:106, day:true, jp:"一緒に行きましょう", ro:"Issho ni ikimashou", en:"Let's go together", use:"The ~mashou pattern = let's ~. Ikimashou (let's go), tabemashou (let's eat), ganbarimashou (let's do our best)."},
+ {n:107, day:true, jp:"映画を見ませんか？", ro:"Eiga wo mimasen ka?", en:"Won't you watch a movie with me?", use:"The polite invitation trick: a negative question. “~masen ka?” = won't you ~? — softer than a command, easy to say yes to."},
+ {n:108, day:true, jp:"明日、会いましょう", ro:"Ashita, aimashou", en:"Let's meet tomorrow", use:"Set any plan in three beats: the day (ashita), the time (Day 109), the place (Day 110). You now have all three."},
+ {n:109, day:true, jp:"何時に会いますか？", ro:"Nanji ni aimasu ka?", en:"What time shall we meet?", use:"Answer with a number + ji: “Ku-ji ni aimashou” = let's meet at 9. (9 o'clock is ku-ji, not kyuu-ji.)"},
+ {n:110, day:true, jp:"駅で待ち合わせましょう", ro:"Eki de machiawasemashou", en:"Let's meet at the station", use:"Machiawase = a planned meet-up. Station gates and convenience stores are Japan's classic meeting points — pick a landmark."},
+ {n:111, day:true, jp:"それはいいですね", ro:"Sore wa ii desu ne", en:"That sounds good", use:"The happy “yes” to any invitation. Add “Ikimashou!” (Day 106) and the plan is alive."},
+ {n:112, day:true, jp:"楽しみにしています", ro:"Tanoshimi ni shite imasu", en:"I'm looking forward to it", use:"Say it when plans are set — to friends, coworkers, anyone. It closes the conversation warmly."}
+];
+var MODULES = [
+ {num:1, title:"Survival Basics", desc:"Week 1 · 7 phrases — greetings, thanks, and getting un-stuck.", route:"m1", badge:"Start learning", cls:"badge-live"},
+ {num:2, title:"Numbers & Money", desc:"Week 2 · 7 lessons — counting, prices, change, and paying by card.", route:"m2", badge:"Start learning", cls:"badge-live"},
+ {num:"24", title:"Basic Library", desc:"All 24 starter phrases in full lesson cards — greetings, meeting people, and the questions that get you un-lost.", route:"basic", badge:"24 phrases", cls:"badge-lib"},
+ {num:3, title:"Days & Time", desc:"Week 3 · 7 phrases — today, tomorrow, the days of the week, and telling the time.", route:"m3", badge:"Start learning", cls:"badge-live"},
+ {num:4, title:"Trains & Transport", desc:"Week 4 · 7 phrases — tickets, platforms, transfers, and getting off at your stop.", route:"m4", badge:"Start learning", cls:"badge-live"},
+ {num:5, title:"Konbini & Restaurants", desc:"Week 5 · 7 phrases — bags, warm bentos, menus, and the check.", route:"m5", badge:"Start learning", cls:"badge-live"},
+ {num:6, title:"Work & School", desc:"Week 6 · 7 phrases — the phrases Japanese workplaces run on.", route:"m6", badge:"Start learning", cls:"badge-live"},
+ {num:7, title:"City Hall & Daily Life", desc:"Week 7 · 7 phrases — forms, certificates, counters, and appointments.", route:"m7", badge:"Start learning", cls:"badge-live"},
+ {num:8, title:"Health & Emergencies", desc:"Week 8 · 7 phrases — feeling sick, the pharmacy, and urgent help.", route:"m8", badge:"Start learning", cls:"badge-live"},
+ {num:9, title:"Home & Neighbourhood", desc:"Week 9 · 7 phrases — garbage days, deliveries, and settling into a home.", route:"m9", badge:"Start learning", cls:"badge-live"},
+ {num:10, title:"Directions & Places", desc:"Week 10 · 7 phrases — left, right, straight, and how far things are.", route:"m10", badge:"Start learning", cls:"badge-live"},
+ {num:11, title:"Shopping & Services", desc:"Week 11 · 7 phrases — trying things on, sizes, the bank, and a haircut.", route:"m11", badge:"Start learning", cls:"badge-live"},
+ {num:12, title:"Social & Feelings", desc:"Week 12 · 7 phrases — introducing yourself properly and saying how you feel.", route:"m12", badge:"Start learning", cls:"badge-live"},
+ {num:13, title:"Past & Plans", desc:"Week 13 · 7 phrases — what you did, what you haven't done yet, and what's next.", route:"m13", badge:"Start learning", cls:"badge-live"},
+ {num:14, title:"Wants & Opinions", desc:"Week 14 · 7 phrases — wants, likes, and giving your reasons.", route:"m14", badge:"Start learning", cls:"badge-live"},
+ {num:15, title:"Requests & Permission", desc:"Week 15 · 7 phrases — asking people to do things, and asking if you may.", route:"m15", badge:"Start learning", cls:"badge-live"},
+ {num:16, title:"Making Plans Together", desc:"Week 16 · 7 phrases — invitations and making plans with people.", route:"m16", badge:"Start learning", cls:"badge-live"}
+];
+var MOD_LABEL = { m1:"Module 1 · Survival Basics", basic:"Basic Library", m2:"Module 2 · Numbers & Money", m3:"Module 3 · Days & Time", m4:"Module 4 · Trains & Transport", m5:"Module 5 · Konbini & Restaurants", m6:"Module 6 · Work & School", m7:"Module 7 · City Hall & Daily Life", m8:"Module 8 · Health & Emergencies", m9:"Module 9 · Home & Neighbourhood", m10:"Module 10 · Directions & Places", m11:"Module 11 · Shopping & Services", m12:"Module 12 · Social & Feelings", m13:"Module 13 · Past & Plans", m14:"Module 14 · Wants & Opinions", m15:"Module 15 · Requests & Permission", m16:"Module 16 · Making Plans Together" };
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var SPEAK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>';
+var canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+
+function speakJP(text){
+  if (!canSpeak) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* speech is a bonus; never break the lesson */ }
+}
+
+function daysGridHTML(){
+  var h = '<div class="count-grid" role="list" aria-label="Days of the week">';
+  DAYS.forEach(function(x){
+    h += '<div class="count-tile" role="listitem"><span class="cj" lang="ja">' + esc(x.jp) + '</span><span class="cr">' + esc(x.ro) + '</span><span class="cn">' + esc(x.num) + '</span></div>';
+  });
+  return h + '</div>';
+}
+
+function countGridHTML(){
+  var h = '<div class="count-grid" role="list" aria-label="Numbers one to ten">';
+  NUMBERS.forEach(function(x){
+    h += '<div class="count-tile" role="listitem"><span class="cj" lang="ja">' + esc(x.jp) + '</span><span class="cr">' + esc(x.ro) + '</span><span class="cn">' + esc(x.num) + '</span></div>';
+  });
+  return h + '</div>';
+}
+
+function cardHTML(lesson, mod){
+  var label = lesson.day ? ("Day " + lesson.n) : ("No. " + lesson.n);
+  var h = '<article class="phrase-card" id="card-' + mod + '-' + lesson.n + '">';
+  h += '<div class="pc-top"><span class="pc-num">' + label + '</span>';
+  h += '<h3 class="pc-jp" lang="ja">' + esc(lesson.jp) + '</h3>';
+  if (canSpeak){
+    h += '<button type="button" class="pc-speak" data-speak="' + esc(lesson.jp) + '" aria-label="Listen to ' + esc(lesson.ro) + '">' + SPEAK_SVG + '</button>';
+  }
+  h += '</div>';
+  h += '<p class="pc-romaji">' + esc(lesson.ro) + '</p>';
+  h += '<p class="pc-en">' + esc(lesson.en) + '</p>';
+  h += '<p class="pc-use"><b>When to use it</b>' + esc(lesson.use) + '</p>';
+  if (lesson.count) h += countGridHTML();
+  if (lesson.days) h += daysGridHTML();
+  h += '<div class="practice"><span class="p-label">Practice — say it out loud 3 times:</span>';
+  h += '<span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
+  h += '<button type="button" class="p-said">I said it</button>';
+  h += '<span class="done-msg" hidden>よくできました！ — done, nice work.</span>';
+  h += '<button type="button" class="reset" hidden>Start again</button>';
+  h += '</div></article>';
+  return h;
+}
+
+function renderCards(elId, lessons, mod){
+  var el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = lessons.map(function(l){ return cardHTML(l, mod); }).join("");
+}
+renderCards("cards-m1", M1, "m1");
+renderCards("cards-basic", BASIC, "basic");
+renderCards("cards-m2", M2, "m2");
+renderCards("cards-m3", M3, "m3");
+renderCards("cards-m4", M4, "m4");
+renderCards("cards-m5", M5, "m5");
+renderCards("cards-m6", M6, "m6");
+renderCards("cards-m7", M7, "m7");
+renderCards("cards-m8", M8, "m8");
+renderCards("cards-m9", M9, "m9");
+renderCards("cards-m10", M10, "m10");
+renderCards("cards-m11", M11, "m11");
+renderCards("cards-m12", M12, "m12");
+renderCards("cards-m13", M13, "m13");
+renderCards("cards-m14", M14, "m14");
+renderCards("cards-m15", M15, "m15");
+renderCards("cards-m16", M16, "m16");
+
+/* Course map */
+(function(){
+  var el = document.getElementById("course-map");
+  if (!el) return;
+  el.innerHTML = MODULES.map(function(m){
+    var inner = '<span class="module-num">' + esc(m.num) + '</span>' +
+      '<span class="m-body"><h3>' + esc(m.title) + '</h3><p>' + esc(m.desc) + '</p></span>';
+    if (m.soon){
+      return '<div class="module-row soon">' + inner + '<span class="badge badge-soon">Coming soon</span></div>';
+    }
+    return '<button type="button" class="module-row" data-nav="' + m.route + '">' + inner +
+      '<span class="badge ' + m.cls + '">' + esc(m.badge) + '</span><span class="arrow" aria-hidden="true">→</span></button>';
+  }).join("");
+})();
+
+/* Practice counters + speaker buttons (event delegation) */
+document.addEventListener("click", function(ev){
+  var speakBtn = ev.target.closest ? ev.target.closest("[data-speak]") : null;
+  if (speakBtn){ speakJP(speakBtn.getAttribute("data-speak")); return; }
+  var saidBtn = ev.target.closest ? ev.target.closest(".p-said") : null;
+  if (saidBtn){
+    var box = saidBtn.closest(".practice");
+    if (!box) return;
+    var count = parseInt(box.getAttribute("data-count") || "0", 10) + 1;
+    if (count > 3) count = 3;
+    box.setAttribute("data-count", String(count));
+    var dots = box.querySelectorAll(".dot");
+    for (var d = 0; d < dots.length; d++){ dots[d].classList.toggle("on", d < count); }
+    if (count >= 3){
+      saidBtn.hidden = true;
+      box.querySelector(".done-msg").hidden = false;
+      box.querySelector(".reset").hidden = false;
+    }
+    return;
+  }
+  var resetBtn = ev.target.closest ? ev.target.closest(".practice .reset") : null;
+  if (resetBtn){
+    var box2 = resetBtn.closest(".practice");
+    if (!box2) return;
+    box2.setAttribute("data-count", "0");
+    var dots2 = box2.querySelectorAll(".dot");
+    for (var d2 = 0; d2 < dots2.length; d2++){ dots2[d2].classList.remove("on"); }
+    box2.querySelector(".p-said").hidden = false;
+    box2.querySelector(".done-msg").hidden = true;
+    resetBtn.hidden = true;
+  }
+});
+
+/* ---------------- Phrase Library ---------------- */
+var ALL = [];
+M1.forEach(function(l){ ALL.push({l:l, mod:"m1"}); });
+BASIC.forEach(function(l){ ALL.push({l:l, mod:"basic"}); });
+M2.forEach(function(l){ ALL.push({l:l, mod:"m2"}); });
+M3.forEach(function(l){ ALL.push({l:l, mod:"m3"}); });
+M4.forEach(function(l){ ALL.push({l:l, mod:"m4"}); });
+M5.forEach(function(l){ ALL.push({l:l, mod:"m5"}); });
+M6.forEach(function(l){ ALL.push({l:l, mod:"m6"}); });
+M7.forEach(function(l){ ALL.push({l:l, mod:"m7"}); });
+M8.forEach(function(l){ ALL.push({l:l, mod:"m8"}); });
+M9.forEach(function(l){ ALL.push({l:l, mod:"m9"}); });
+M10.forEach(function(l){ ALL.push({l:l, mod:"m10"}); });
+M11.forEach(function(l){ ALL.push({l:l, mod:"m11"}); });
+M12.forEach(function(l){ ALL.push({l:l, mod:"m12"}); });
+M13.forEach(function(l){ ALL.push({l:l, mod:"m13"}); });
+M14.forEach(function(l){ ALL.push({l:l, mod:"m14"}); });
+M15.forEach(function(l){ ALL.push({l:l, mod:"m15"}); });
+M16.forEach(function(l){ ALL.push({l:l, mod:"m16"}); });
+var libFilter = "all", libQuery = "";
+var pendingCard = null;
+
+function renderLibrary(){
+  var grid = document.getElementById("lib-grid");
+  if (!grid) return;
+  var q = libQuery.trim().toLowerCase();
+  var shown = ALL.filter(function(item){
+    if (libFilter !== "all" && item.mod !== libFilter) return false;
+    if (!q) return true;
+    var l = item.l;
+    return l.jp.toLowerCase().indexOf(q) !== -1 ||
+           l.ro.toLowerCase().indexOf(q) !== -1 ||
+           l.en.toLowerCase().indexOf(q) !== -1;
+  });
+  grid.innerHTML = shown.map(function(item){
+    var l = item.l;
+    return '<button type="button" class="lib-card" data-open-mod="' + item.mod + '" data-open-n="' + l.n + '">' +
+      '<span class="lj" lang="ja">' + esc(l.jp) + '</span>' +
+      '<span class="lr">' + esc(l.ro) + '</span>' +
+      '<span class="le">' + esc(l.en) + '</span>' +
+      '<span class="lm">' + esc(MOD_LABEL[item.mod]) + '</span></button>';
+  }).join("");
+  document.getElementById("lib-empty").hidden = shown.length !== 0;
+  document.getElementById("lib-count").textContent = "Showing " + shown.length + " of " + ALL.length + " phrases";
+}
+renderLibrary();
+
+var searchEl = document.getElementById("lib-search");
+if (searchEl){
+  searchEl.addEventListener("input", function(){ libQuery = searchEl.value; renderLibrary(); });
+}
+var chips = document.querySelectorAll(".chip[data-filter]");
+for (var c = 0; c < chips.length; c++){
+  chips[c].addEventListener("click", function(){
+    libFilter = this.getAttribute("data-filter");
+    for (var k = 0; k < chips.length; k++){ chips[k].setAttribute("aria-pressed", chips[k] === this ? "true" : "false"); }
+    renderLibrary();
+  });
+}
+var libGrid = document.getElementById("lib-grid");
+if (libGrid){
+  libGrid.addEventListener("click", function(ev){
+    var card = ev.target.closest ? ev.target.closest("[data-open-mod]") : null;
+    if (!card) return;
+    pendingCard = "card-" + card.getAttribute("data-open-mod") + "-" + card.getAttribute("data-open-n");
+    go(card.getAttribute("data-open-mod"));
+  });
+}
+
+/* ---------------- Brand menu (logo = course menu) ---------------- */
+var brandBtn = document.getElementById("brand-btn");
+var brandMenu = document.getElementById("brand-menu");
+function closeBrandMenu(){
+  if (brandMenu) brandMenu.hidden = true;
+  if (brandBtn) brandBtn.setAttribute("aria-expanded", "false");
+}
+if (brandBtn && brandMenu){
+  brandBtn.addEventListener("click", function(){
+    var willOpen = brandMenu.hidden;
+    brandMenu.hidden = !willOpen;
+    brandBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
+  document.addEventListener("click", function(ev){
+    if (!brandMenu.hidden && !(ev.target.closest && ev.target.closest(".brand-wrap"))) closeBrandMenu();
+  });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeBrandMenu(); });
+  brandMenu.addEventListener("click", function(ev){
+    if (ev.target.closest && ev.target.closest("[data-nav]")) closeBrandMenu();
+  });
+}
+
+/* ---------------- Router ---------------- */
+var ROUTES = ["home","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15","m16","basic","library"];
+function currentRoute(){
+  var h = (location.hash || "").replace(/^#\/?/, "").split("/")[0];
+  return ROUTES.indexOf(h) !== -1 ? h : "home";
+}
+function show(route){
+  ROUTES.forEach(function(r){
+    var v = document.getElementById("view-" + r);
+    if (v) v.hidden = (r !== route);
+  });
+  var navBtns = document.querySelectorAll("nav.mainnav button[data-nav]");
+  for (var i = 0; i < navBtns.length; i++){
+    if (navBtns[i].getAttribute("data-nav") === route){ navBtns[i].setAttribute("aria-current","page"); }
+    else { navBtns[i].removeAttribute("aria-current"); }
+  }
+  if (pendingCard){
+    var target = document.getElementById(pendingCard);
+    pendingCard = null;
+    if (target){
+      setTimeout(function(){
+        target.scrollIntoView({block:"start"});
+        target.style.borderColor = "var(--gold)";
+        target.style.boxShadow = "0 0 0 3px var(--gold-soft), var(--shadow)";
+      }, 60);
+      return;
+    }
+  }
+  window.scrollTo(0, 0);
+}
+function go(route){
+  if (currentRoute() === route && ("#" + "/" + route) === location.hash){ show(route); }
+  else { location.hash = "#/" + route; }
+}
+document.addEventListener("click", function(ev){
+  var nav = ev.target.closest ? ev.target.closest("[data-nav]") : null;
+  if (!nav) return;
+  ev.preventDefault();
+  go(nav.getAttribute("data-nav"));
+});
+window.addEventListener("hashchange", function(){ show(currentRoute()); });
+show(currentRoute());
+})();
+</script>
+</body>
+</html>
+
