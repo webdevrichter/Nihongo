@@ -704,17 +704,7 @@
 </main>
 
 <div class="wrap">
-  <footer class="site">
-    <div class="f-row">
-      <span><strong style="font-family:var(--serif)">Nihongo Buddy</strong> — a school of <a href="https://peakademy.com" target="_blank" rel="noopener">Peakademy</a></span>
-      <span aria-hidden="true">·</span>
-      <a href="https://peakademy.com" target="_blank" rel="noopener">peakademy.com</a>
-      <span aria-hidden="true">·</span>
-      <a class="fb-link" href="#" target="_blank" rel="noopener">Nihongo Buddy on Facebook</a>
-      <span aria-hidden="true">·</span>
-      <span>Speak Japanese — one phrase a day.</span>
-    </div>
-  </footer>
+  
 </div>
 
 <script>
@@ -1184,6 +1174,269 @@ window.addEventListener("hashchange", function(){ show(currentRoute()); });
 show(currentRoute());
 })();
 </script>
+
+<style data-peakademy-footer>
+footer.site-footer { --pine:#123527; --pine-deep:#0c271c; --gold:#c9a24b; --gold-light:#f0dc96; --gold-soft:#cdbd8d; --cream:#efe9d6; --serif:Georgia,"Times New Roman",Times,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+/* ---------- The footer (exactly as it would sit under the live site) ---------- */
+      footer.site-footer {
+        background:linear-gradient(180deg,var(--pine) 0%,var(--pine-deep) 100%);
+        color:var(--cream);
+        border-top:3px solid var(--gold);
+        width:100%;
+      }
+.footer-inner {
+        max-width:1120px;
+        margin:0 auto;
+        padding:44px 24px 0;
+      }
+.footer-top {
+        text-align:center;
+        padding-bottom:30px;
+        border-bottom:1px solid rgba(201,162,75,.35);
+      }
+.footer-emblem {
+        display:block;
+        width:150px;
+        height:auto;
+        margin:0 auto 12px;
+      }
+.f-brand {
+        font-family:var(--serif);
+        font-size:1.6rem;
+        font-weight:700;
+        letter-spacing:.02em;
+        color:var(--gold-light);
+        margin:0;
+      }
+.f-tagline {
+        margin:6px 0 0;
+        font-size:.9rem;
+        color:var(--gold-soft);
+      }
+.footer-cols {
+        display:grid;
+        grid-template-columns:1fr;
+        gap:34px;
+        padding:34px 0 30px;
+      }
+@media (min-width:640px){
+        .footer-cols {grid-template-columns:1fr 1fr}
+@media (min-width:1024px){
+        .footer-cols {grid-template-columns:1.15fr .8fr 1fr 1fr 1.5fr 1.15fr}
+.f-col h3 {
+        font-family:var(--serif);
+        font-size:1.02rem;
+        font-weight:700;
+        color:var(--gold-light);
+        margin:0 0 12px;
+        padding-bottom:8px;
+        border-bottom:1px solid rgba(201,162,75,.35);
+      }
+.f-col p {
+        margin:0 0 12px;
+        font-size:.9rem;
+        line-height:1.65;
+        color:var(--cream);
+      }
+.f-col p:last-child {margin-bottom:0}
+.f-col .note {
+        font-size:.84rem;
+        color:var(--gold-soft);
+      }
+.f-col ul {
+        list-style:none;
+        margin:0;
+        padding:0;
+      }
+.f-col li {margin:0}
+footer.site-footer a {
+        color:var(--gold-light);
+        text-decoration:none;
+        font-weight:600;
+      }
+footer.site-footer a:hover,
+      footer.site-footer a:focus-visible {
+        text-decoration:underline;
+      }
+.f-col ul a {
+        display:inline-flex;
+        align-items:center;
+        min-height:40px;
+        padding:4px 0;
+        font-size:.92rem;
+        line-height:1.4;
+      }
+.f-col p a {
+        display:inline-block;
+        padding:2px 0;
+      }
+/* ---------- FAQ accordion (inside the FAQ footer block) ---------- */
+      .faq details {
+        border-bottom:1px solid rgba(201,162,75,.25);
+      }
+.faq details:last-of-type {border-bottom:none}
+.faq summary {
+        list-style:none;
+        cursor:pointer;
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:10px;
+        min-height:40px;
+        padding:9px 0;
+        font-size:.92rem;
+        font-weight:600;
+        line-height:1.4;
+        color:var(--cream);
+      }
+.faq summary::-webkit-details-marker {display:none}
+.faq summary::after {
+        content:"+";
+        flex:none;
+        font-weight:700;
+        color:var(--gold-light);
+      }
+.faq details[open ] summary::after {content:"\2013"}
+.faq summary:hover,
+      .faq summary:focus-visible {
+        color:var(--gold-light);
+      }
+.faq summary:focus-visible {
+        outline:2px solid var(--gold);
+        outline-offset:2px;
+      }
+.faq details p {
+        margin:0;
+        padding:0 0 12px;
+      }
+.footer-bottom {
+        border-top:1px solid rgba(201,162,75,.35);
+        padding:18px 0 24px;
+        text-align:center;
+        font-size:.85rem;
+        color:var(--gold-soft);
+      }
+.footer-bottom p {margin:0}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="fujiGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f2e2ac"/><stop offset=".55" stop-color="#dfc078"/><stop offset="1" stop-color="#bd9340"/>
+        </linearGradient>
+        <path id="lf" d="M0 0 C4 -6 11 -9 19 -8 C16 -1 9 3 0 0 Z"/>
+      </defs>
+    </svg>
+<footer class="site-footer">
+      <div class="footer-inner">
+
+        <div class="footer-top">
+          <!-- Emblem artwork transplanted verbatim from the peakademy-hub-badge-design-sample artifact. -->
+          <svg class="footer-emblem" viewBox="0 0 220 104" aria-hidden="true">
+            <circle cx="142" cy="34" r="9" fill="#d2401e"/>
+            <path d="M56 80 C80 50 96 32 110 21 C124 32 140 50 164 80 C134 73 86 73 56 80 Z" fill="url(#fujiGold)"/>
+            <path d="M88 44 C97 34 104 27 110 21 C116 27 123 34 132 44 L124 39 L118 47 L112 39 L107 47 L101 38 L95 46 L90 39 Z" fill="#fdf6df"/>
+            <g id="fwreathL">
+              <path d="M62 82 C52 64 53 42 68 27" fill="none" stroke="#c9a24b" stroke-width="2"/>
+              <g fill="#cfa64f">
+                <use href="#lf" transform="translate(61 74) rotate(-125) scale(.8)"/>
+                <use href="#lf" transform="translate(56 58) rotate(-105) scale(.8)"/>
+                <use href="#lf" transform="translate(57 43) rotate(-85) scale(.75)"/>
+                <use href="#lf" transform="translate(64 31) rotate(-62) scale(.7)"/>
+              </g>
+              <path d="M113 97 C97 100 82 96 71 86" fill="none" stroke="#c9a24b" stroke-width="2"/>
+              <g fill="#cfa64f">
+                <use href="#lf" transform="translate(98 98) rotate(185) scale(.7)"/>
+                <use href="#lf" transform="translate(83 94) rotate(205) scale(.65)"/>
+              </g>
+            </g>
+            <use href="#fwreathL" transform="translate(220 0) scale(-1 1)"/>
+          </svg>
+          <p class="f-brand">Peakademy</p>
+          <p class="f-tagline">Free learning for life in Japan</p>
+        </div>
+
+        <div class="footer-cols">
+
+          <div class="f-col">
+            <h3>Peakademy</h3>
+            <p>Peakademy is a free learning hub for people living in Japan. Japan Drive Sensei offers free driving licence practice tests, and Nihongo Buddy offers free Japanese lessons — one phrase a day.</p>
+          </div>
+
+          <div class="f-col">
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="https://peakademy.com">Home — peakademy.com</a></li>
+              <li><a href="https://drive.peakademy.com">Japan Drive Sensei — drive.peakademy.com</a></li>
+              <li><a href="https://nihongo.peakademy.com">Nihongo Buddy — nihongo.peakademy.com</a></li>
+            </ul>
+          </div>
+
+          <div class="f-col">
+            <h3>About Us</h3>
+            <p>Peakademy was built by a foreign resident of Japan who learned these things the hard way — preparing for the Japanese driving test and learning everyday Japanese. Everything here is free, made to help newcomers live in Japan more easily.</p>
+          </div>
+
+          <div class="f-col">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a></p>
+            <p>Message us on Facebook:</p>
+            <ul>
+              <li><a class="fb-link" href="#" data-fb="1000|5826|6212|805" rel="noopener">Peakademy</a></li>
+              <li><a class="fb-link" href="#" data-fb="6159|6792|2207|94" rel="noopener">Japan Drive Sensei</a></li>
+              <li><a class="fb-link" href="#" data-fb="6159|7047|5997|32" rel="noopener">Nihongo Buddy</a></li>
+            </ul>
+            <p class="note">We read every message. Replies may take a few days.</p>
+          </div>
+
+          <div class="f-col faq">
+            <h3>Frequently Asked Questions</h3>
+            <details>
+              <summary>Is Peakademy free?</summary>
+              <p>Yes. The lessons and practice tests are free, and no account is needed.</p>
+            </details>
+            <details>
+              <summary>Are the Japan Drive Sensei questions the real exam questions?</summary>
+              <p>No. They are original practice questions based on Japanese driving rules, made for studying. The real exam is given at your licence centre.</p>
+            </details>
+            <details>
+              <summary>What languages are the driving tests in?</summary>
+              <p>English, Japanese, Portuguese and Tagalog.</p>
+            </details>
+            <details>
+              <summary>Is Peakademy an official government website?</summary>
+              <p>No. Peakademy is an independent learning site, not connected to any government office or driving school.</p>
+            </details>
+            <details>
+              <summary>How can I contact you?</summary>
+              <p>By email at <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a>, or by message on our Facebook Pages.</p>
+            </details>
+          </div>
+
+          <div class="f-col">
+            <h3>Privacy</h3>
+            <p>These sites are free and need no account. We do not sell personal information. This site uses Google AdSense: Google and other third-party vendors use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google's Ads Settings</a> or at <a href="https://aboutads.info" target="_blank" rel="noopener">aboutads.info</a>. Questions about privacy: <a href="mailto:peakademy.jp@gmail.com">peakademy.jp@gmail.com</a></p>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Peakademy. All rights reserved.</p>
+        </div>
+
+      </div>
+    </footer>
+<script>
+      (function () {
+        // Build the Facebook Page links at runtime from fragments,
+        // so no complete Page ID appears in the page source.
+        var fbBase = ["https://www.face", "book.com/profile.php?id="].join("");
+        var links = document.querySelectorAll(".fb-link");
+        for (var i = 0; i < links.length; i++) {
+          var id = links[i].getAttribute("data-fb").split("|").join("");
+          links[i].setAttribute("href", fbBase + id);
+        }
+      })();
+    </script>
 </body>
 </html>
 
