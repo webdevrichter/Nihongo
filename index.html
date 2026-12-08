@@ -4,8 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Nihongo Buddy — speak Japanese one phrase a day. Easy lessons for Filipinos and other foreigners living in Japan: work, konbini, trains, city hall, shopping. A school under Peakademy." />
-<link rel="icon" href="data:," />
+<meta name="description" content="Nihongo Buddy — speak Japanese one phrase a day. Easy lessons for Filipinos and other foreigners living in Japan: work, konbini, trains, city hall, shopping. Part of Peakademy, the free learning hub for life in Japan." />
+<link rel="canonical" href="https://nihongo.peakademy.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Nihongo Buddy" />
+<meta property="og:title" content="Nihongo Buddy — Lessons | Speak Japanese, One Phrase a Day" />
+<meta property="og:description" content="Nihongo Buddy — speak Japanese one phrase a day. Easy lessons for Filipinos and other foreigners living in Japan: work, konbini, trains, city hall, shopping. Part of Peakademy, the free learning hub for life in Japan." />
+<meta property="og:url" content="https://nihongo.peakademy.com/" />
+<meta property="og:image" content="https://nihongo.peakademy.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <title>Nihongo Buddy — Lessons | Speak Japanese, One Phrase a Day</title>
 <style>
   :root{
@@ -353,7 +361,7 @@
     <section class="block" aria-labelledby="how-h">
       <p class="kicker">How to study</p>
       <h2 class="sec" id="how-h">One phrase a day. That's it.</h2>
-      <p class="sec-lede">No grammar drills, no long lists to memorise. The same method as the Nihongo Buddy Facebook Page — small, daily, and used in real life the same day you learn it.</p>
+      <p class="sec-lede">No grammar drills, no long lists to memorize. The same method as the Nihongo Buddy Facebook Page — small, daily, and used in real life the same day you learn it.</p>
       <div class="steps">
         <div class="step"><span class="n">1</span><h3>Learn today's phrase</h3><p>Read the Japanese, the romaji, and the meaning. Tap the speaker button to hear how it sounds.</p></div>
         <div class="step"><span class="n">2</span><h3>Say it out loud 3 times</h3><p>Every lesson card has a practice counter. Say the phrase out loud — <span class="jp" lang="ja">ゆっくり</span> (slowly) is fine — three times.</p></div>
@@ -998,9 +1006,6 @@ renderCards("cards-m16", M16, "m16");
   el.innerHTML = MODULES.map(function(m){
     var inner = '<span class="module-num">' + esc(m.num) + '</span>' +
       '<span class="m-body"><h3>' + esc(m.title) + '</h3><p>' + esc(m.desc) + '</p></span>';
-    if (m.soon){
-      return '<div class="module-row soon">' + inner + '<span class="badge badge-soon">Coming soon</span></div>';
-    }
     return '<button type="button" class="module-row" data-nav="' + m.route + '">' + inner +
       '<span class="badge ' + m.cls + '">' + esc(m.badge) + '</span><span class="arrow" aria-hidden="true">→</span></button>';
   }).join("");
@@ -1359,7 +1364,7 @@ footer.site-footer a:hover,
 
           <div class="f-col">
             <h3>Peakademy</h3>
-            <p>Peakademy is a free learning hub for people living in Japan. Japan Drive Sensei offers free driving licence practice tests, and Nihongo Buddy offers free Japanese lessons — one phrase a day.</p>
+            <p>Nihongo Buddy is where Peakademy teaches Japanese — free lessons, one phrase a day, for people living in Japan. Peakademy is a free learning hub; its other project, Japan Drive Sensei, offers free driving licence practice tests.</p>
           </div>
 
           <div class="f-col">
@@ -1392,15 +1397,15 @@ footer.site-footer a:hover,
             <h3>Frequently Asked Questions</h3>
             <details>
               <summary>Is Peakademy free?</summary>
-              <p>Yes. The lessons and practice tests are free, and no account is needed.</p>
+              <p>Yes. All the Japanese lessons are free, and no account is needed.</p>
             </details>
             <details>
-              <summary>Are the Japan Drive Sensei questions the real exam questions?</summary>
-              <p>No. They are original practice questions based on Japanese driving rules, made for studying. The real exam is given at your licence centre.</p>
+              <summary>How do the Nihongo Buddy lessons work?</summary>
+              <p>One new phrase a day, in 16 modules — from greetings and survival basics to real everyday conversation. Every phrase shows the Japanese, the romaji reading, and the English meaning, with a listen button so you can hear it and practise saying it.</p>
             </details>
             <details>
-              <summary>What languages are the driving tests in?</summary>
-              <p>English, Japanese, Portuguese and Tagalog.</p>
+              <summary>What level are the lessons for?</summary>
+              <p>Complete beginners. The course starts with the phrases you need for daily life in Japan — shops, trains, work, city hall — and builds step by step until you can hold a simple everyday conversation.</p>
             </details>
             <details>
               <summary>Is Peakademy an official government website?</summary>
