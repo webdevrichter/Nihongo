@@ -233,7 +233,11 @@
   .stage-btn{background:none;border:none;color:#e9e4d2;font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
   .stage-btn[aria-pressed="true"]{background:var(--gold);color:#231a05}
   nav.mainnav button[hidden],.chip[hidden]{display:none!important}
-  .brand-menu .bm-head{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright);padding:10px 12px 4px}
+  .brand-menu .bm-stage{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:rgba(207,166,74,.12);border:1px solid rgba(207,166,74,.38);color:var(--gold-bright);font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer;min-height:44px;margin:2px 0}
+  .brand-menu .bm-stage:hover{background:rgba(207,166,74,.22)}
+  .brand-menu .bm-stage[aria-expanded="true"]{background:var(--gold);border-color:var(--gold);color:#231a05}
+  .brand-menu .bm-caret{font-size:14px;letter-spacing:0;flex:0 0 auto}
+  .brand-menu .bm-group[hidden]{display:none!important}
   .stage-h{font-family:var(--serif);font-weight:600;font-size:23px;margin:34px 0 4px}
   .stage-desc{color:var(--muted);margin:0 0 16px;font-size:15px;max-width:44em}
   .lib-tools .stage-switch{background:var(--surface);border-color:var(--line);margin-top:12px}
@@ -276,7 +280,8 @@
       <div class="brand-menu" id="brand-menu" hidden>
         <button type="button" class="bm-item plain" data-nav="home">Home</button>
         <div class="bm-sep"></div>
-        <div class="bm-head">Stage 1 — Basics</div>
+        <button type="button" class="bm-stage" data-bm-stage="1" aria-expanded="true" aria-controls="bm-stage-1"><span>Stage 1 — Basics</span><span class="bm-caret" aria-hidden="true">▾</span></button>
+        <div class="bm-group" id="bm-stage-1">
         <button type="button" class="bm-item" data-nav="m1"><span class="bm-num">1</span>Survival Basics</button>
         <button type="button" class="bm-item" data-nav="m2"><span class="bm-num">2</span>Numbers &amp; Money</button>
         <button type="button" class="bm-item" data-nav="m3"><span class="bm-num">3</span>Days &amp; Time</button>
@@ -293,8 +298,10 @@
         <button type="button" class="bm-item" data-nav="m14"><span class="bm-num">14</span>Wants &amp; Opinions</button>
         <button type="button" class="bm-item" data-nav="m15"><span class="bm-num">15</span>Requests &amp; Permission</button>
         <button type="button" class="bm-item" data-nav="m16"><span class="bm-num">16</span>Making Plans Together</button>
+        </div>
         <div class="bm-sep"></div>
-        <div class="bm-head">Stage 2 — Speaking Patterns</div>
+        <button type="button" class="bm-stage" data-bm-stage="2" aria-expanded="false" aria-controls="bm-stage-2"><span>Stage 2 — Speaking Patterns</span><span class="bm-caret" aria-hidden="true">▸</span></button>
+        <div class="bm-group" id="bm-stage-2" hidden>
         <button type="button" class="bm-item" data-nav="m17"><span class="bm-num">17</span>Doing Things Now &amp; In Order</button>
         <button type="button" class="bm-item" data-nav="m18"><span class="bm-num">18</span>Can Do &amp; Can&#x27;t Do</button>
         <button type="button" class="bm-item" data-nav="m19"><span class="bm-num">19</span>Reasons &amp; Explanations</button>
@@ -307,14 +314,11 @@
         <button type="button" class="bm-item" data-nav="m26"><span class="bm-num">26</span>Giving, Receiving &amp; Favors</button>
         <button type="button" class="bm-item" data-nav="m27"><span class="bm-num">27</span>Describing People &amp; Things</button>
         <button type="button" class="bm-item" data-nav="m28"><span class="bm-num">28</span>Real Conversation Capstone</button>
+        </div>
         <div class="bm-sep"></div>
         <button type="button" class="bm-item plain" data-nav="basic">Basic Library — 24 starter phrases</button>
         <button type="button" class="bm-item plain" data-nav="library">Phrase Library — all 213 phrases</button>
       </div>
-    </div>
-    <div class="stage-switch" role="group" aria-label="Course stage">
-      <button type="button" class="stage-btn" data-set-stage="1" aria-pressed="true">Stage 1 · Basics</button>
-      <button type="button" class="stage-btn" data-set-stage="2" aria-pressed="false">Stage 2 · Speaking Patterns</button>
     </div>
     <nav class="mainnav" aria-label="Main">
       <button type="button" data-nav="home">Home</button>
@@ -1464,8 +1468,8 @@ if (libGrid){
 /* ---------------- Stage 2 lazy load (stage2-data.js) ----------------
    Stage 2 lesson data (Modules 17–28, Days 113–196) is not in this file,
    so the first load stays as light as Stage 1 alone. It downloads once,
-   the first time Stage 2 is needed: switching to Stage 2, opening a
-   Stage 2 module (including a #/m17-style deep link), or using the
+   the first time Stage 2 is needed: choosing Stage 2 in the logo menu,
+   opening a Stage 2 module (including a #/m17-style deep link), or using the
    Phrase Library (its "All phrases" view and search cover every lesson). */
 var stage2State = "idle"; /* idle | loading | loaded | error */
 var stage2Attempts = 0;
@@ -1549,22 +1553,48 @@ document.addEventListener("click", function(ev){
   if (retry) ensureStage2();
 });
 
-/* ---------------- Stage switcher (Stage 1 Basics / Stage 2 Speaking Patterns) ---------------- */
-function setStage(stage){
-  if (String(stage) === "2") ensureStage2();
-  var btns = document.querySelectorAll("[data-set-stage]");
-  for (var i = 0; i < btns.length; i++){
-    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-set-stage") === String(stage) ? "true" : "false");
-  }
-  var pills = document.querySelectorAll("nav.mainnav button[data-stage]");
-  for (var j = 0; j < pills.length; j++){
-    pills[j].hidden = pills[j].getAttribute("data-stage") !== String(stage);
+/* ---------------- Stage menu (logo menu groups + pill row) ----------------
+   The stage options live in the logo menu as expandable groups; there is
+   no switcher bar in the header. currentStage drives the pill row;
+   expandedStage is the group open in the menu (null = both collapsed).
+   Opening the menu expands the current stage's group. */
+var currentStage = "1";
+var expandedStage = "1";
+function renderStageMenu(){
+  var headers = document.querySelectorAll("[data-bm-stage]");
+  for (var i = 0; i < headers.length; i++){
+    var stage = headers[i].getAttribute("data-bm-stage");
+    var open = stage === expandedStage;
+    headers[i].setAttribute("aria-expanded", open ? "true" : "false");
+    var caret = headers[i].querySelector(".bm-caret");
+    if (caret) caret.textContent = open ? "▾" : "▸";
+    var group = document.getElementById("bm-stage-" + stage);
+    if (group) group.hidden = !open;
   }
 }
-var stageBtns = document.querySelectorAll("[data-set-stage]");
-for (var sb = 0; sb < stageBtns.length; sb++){
-  stageBtns[sb].addEventListener("click", function(){
-    setStage(this.getAttribute("data-set-stage"));
+function setStage(stage){
+  if (String(stage) === "2") ensureStage2();
+  currentStage = String(stage);
+  expandedStage = currentStage;
+  renderStageMenu();
+  var pills = document.querySelectorAll("nav.mainnav button[data-stage]");
+  for (var j = 0; j < pills.length; j++){
+    pills[j].hidden = pills[j].getAttribute("data-stage") !== currentStage;
+  }
+}
+var bmStageBtns = document.querySelectorAll("[data-bm-stage]");
+for (var sb = 0; sb < bmStageBtns.length; sb++){
+  bmStageBtns[sb].addEventListener("click", function(){
+    var stage = this.getAttribute("data-bm-stage");
+    if (expandedStage === stage){
+      /* Tapping the open group collapses it; it stays the current stage
+         (and Stage 2 still starts loading — it was chosen). */
+      setStage(stage);
+      expandedStage = null;
+      renderStageMenu();
+    } else {
+      setStage(stage);
+    }
   });
 }
 var libStageBtns = document.querySelectorAll("[data-lib-stage]");
@@ -1603,6 +1633,7 @@ function closeBrandMenu(){
 if (brandBtn && brandMenu){
   brandBtn.addEventListener("click", function(){
     var willOpen = brandMenu.hidden;
+    if (willOpen){ expandedStage = currentStage; renderStageMenu(); }
     brandMenu.hidden = !willOpen;
     brandBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
   });
