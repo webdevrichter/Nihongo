@@ -262,6 +262,13 @@
   .stage2-error p{margin:0 0 16px}
   .stage2-retry-link{background:none;border:none;color:var(--pine);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
   @media (prefers-color-scheme: dark){ .stage2-retry-link{color:#bcd8c2} }
+  /* ---------- Stage 3 sample additions ---------- */
+  .stage3-loading{color:var(--muted);font-size:16px;padding:28px 4px;text-align:center;margin:0}
+  .stage3-error{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+  .stage3-error p{margin:0 0 16px}
+  .stage3-retry-link{background:none;border:none;color:var(--pine);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+  @media (prefers-color-scheme: dark){ .stage3-retry-link{color:#bcd8c2} }
+  .lib-tools .stage-switch{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -316,8 +323,24 @@
         <button type="button" class="bm-item" data-nav="m28"><span class="bm-num">28</span>Real Conversation Capstone</button>
         </div>
         <div class="bm-sep"></div>
+        <button type="button" class="bm-stage" data-bm-stage="3" aria-expanded="false" aria-controls="bm-stage-3"><span>Stage 3 — Workplace Japanese</span><span class="bm-caret" aria-hidden="true">▸</span></button>
+        <div class="bm-group" id="bm-stage-3" hidden>
+        <button type="button" class="bm-item" data-nav="m29"><span class="bm-num">29</span>Passive Voice: Things Done to You</button>
+        <button type="button" class="bm-item" data-nav="m30"><span class="bm-num">30</span>Making &amp; Letting: Causative, Deeper</button>
+        <button type="button" class="bm-item" data-nav="m31"><span class="bm-num">31</span>Keigo 1: Respectful Language</button>
+        <button type="button" class="bm-item" data-nav="m32"><span class="bm-num">32</span>Keigo 2: Humble Language</button>
+        <button type="button" class="bm-item" data-nav="m33"><span class="bm-num">33</span>Reported Speech: What People Said</button>
+        <button type="button" class="bm-item" data-nav="m34"><span class="bm-num">34</span>Effort, Change &amp; Prepared States</button>
+        <button type="button" class="bm-item" data-nav="m35"><span class="bm-num">35</span>Quantity, Limits &amp; Degree</button>
+        <button type="button" class="bm-item" data-nav="m36"><span class="bm-num">36</span>Wishes, Hopes &amp; Regret</button>
+        <button type="button" class="bm-item" data-nav="m37"><span class="bm-num">37</span>Work &amp; Business Japanese</button>
+        <button type="button" class="bm-item" data-nav="m38"><span class="bm-num">38</span>Connecting Ideas</button>
+        <button type="button" class="bm-item" data-nav="m39"><span class="bm-num">39</span>Conditions &amp; Consequences, Deeper</button>
+        <button type="button" class="bm-item" data-nav="m40"><span class="bm-num">40</span>Real Conversation Capstone 2</button>
+        </div>
+        <div class="bm-sep"></div>
         <button type="button" class="bm-item plain" data-nav="basic">Basic Library — 24 starter phrases</button>
-        <button type="button" class="bm-item plain" data-nav="library">Phrase Library — all 213 phrases</button>
+        <button type="button" class="bm-item plain" data-nav="library">Phrase Library — all 297 phrases</button>
       </div>
     </div>
     <nav class="mainnav" aria-label="Main">
@@ -350,6 +373,18 @@
       <button type="button" data-nav="m26" data-stage="2" hidden>Module 26</button>
       <button type="button" data-nav="m27" data-stage="2" hidden>Module 27</button>
       <button type="button" data-nav="m28" data-stage="2" hidden>Module 28</button>
+      <button type="button" data-nav="m29" data-stage="3" hidden>Module 29</button>
+      <button type="button" data-nav="m30" data-stage="3" hidden>Module 30</button>
+      <button type="button" data-nav="m31" data-stage="3" hidden>Module 31</button>
+      <button type="button" data-nav="m32" data-stage="3" hidden>Module 32</button>
+      <button type="button" data-nav="m33" data-stage="3" hidden>Module 33</button>
+      <button type="button" data-nav="m34" data-stage="3" hidden>Module 34</button>
+      <button type="button" data-nav="m35" data-stage="3" hidden>Module 35</button>
+      <button type="button" data-nav="m36" data-stage="3" hidden>Module 36</button>
+      <button type="button" data-nav="m37" data-stage="3" hidden>Module 37</button>
+      <button type="button" data-nav="m38" data-stage="3" hidden>Module 38</button>
+      <button type="button" data-nav="m39" data-stage="3" hidden>Module 39</button>
+      <button type="button" data-nav="m40" data-stage="3" hidden>Module 40</button>
       <button type="button" data-nav="basic">Basic Library</button>
       <button type="button" data-nav="library">Phrase Library</button>
     </nav>
@@ -367,6 +402,7 @@
         <div class="hero-ctas">
           <button type="button" class="btn btn-gold" data-nav="m1">Start Module 1 — Survival Basics</button>
           <button type="button" class="btn btn-ghost" data-nav="m17">Stage 2 — Speaking Patterns</button>
+          <button type="button" class="btn btn-ghost" data-nav="m29">Stage 3 — Workplace Japanese</button>
           <button type="button" class="btn btn-ghost" data-nav="library">Browse the Phrase Library</button>
         </div>
       </div>
@@ -386,9 +422,9 @@
     </div>
     <div class="hero-stats">
       <div class="hero-stats-in">
-        <div class="stat"><b>196</b><span>lessons live now</span></div>
+        <div class="stat"><b>280</b><span>lessons live now</span></div>
         <div class="stat"><b>24</b><span>phrases in the Basic Library</span></div>
-        <div class="stat"><b>28</b><span>modules on the course map</span></div>
+        <div class="stat"><b>40</b><span>modules on the course map</span></div>
         <div class="stat"><b>1</b><span>phrase a day — that's the method</span></div>
       </div>
     </div>
@@ -421,13 +457,16 @@
     <section class="block" aria-labelledby="map-h">
       <p class="kicker">The course</p>
       <h2 class="sec" id="map-h">Your course map — start here</h2>
-      <p class="sec-lede">Two stages, in order: Stage 1 takes you from your first morning greeting to making plans with friends; Stage 2 builds the speaking patterns on top — slowly, surely, toward real conversation. All 28 modules and the 24-phrase Basic Library are ready now.</p>
+      <p class="sec-lede">Three stages, in order: Stage 1 takes you from your first morning greeting to making plans with friends; Stage 2 builds the speaking patterns on top; Stage 3 takes you into workplace Japanese — passive, keigo, and business phrases. Slowly, surely, toward real conversation. All 40 modules and the 24-phrase Basic Library are ready now.</p>
       <h3 class="stage-h">Stage 1 — Basics</h3>
       <p class="stage-desc">Modules 1–16 · Days 1–112 — survival phrases for daily life in Japan, one phrase a day.</p>
       <div class="module-list" id="course-map"></div>
       <h3 class="stage-h">Stage 2 — Speaking Patterns</h3>
       <p class="stage-desc">Modules 17–28 · Days 113–196 — the grammar patterns of real speaking (JLPT N5 level), one pattern a day with a mini-dialogue in every lesson.</p>
       <div class="module-list" id="course-map-2"></div>
+      <h3 class="stage-h">Stage 3 — Workplace Japanese</h3>
+      <p class="stage-desc">Modules 29–40 · Days 197–280 — passive voice, keigo, reported speech, and business Japanese (JLPT N4 level), one pattern a day with a mini-dialogue in every lesson.</p>
+      <div class="module-list" id="course-map-3"></div>
     </section>
 
     <section class="block" aria-labelledby="how-h">
@@ -448,7 +487,7 @@
       </div>
       <span class="spacer"></span>
       <button type="button" class="btn btn-gold" data-nav="m1">Go to Module 1</button>
-      <a class="btn btn-ghost fb-link" href="#" target="_blank" rel="noopener">Follow on Facebook</a>
+      <a class="btn btn-ghost fb-link" href="#" data-fb="6159|7047|5997|32" target="_blank" rel="noopener">Follow on Facebook</a>
     </div>
   </div>
 </main>
@@ -930,6 +969,210 @@
     <div class="cards" id="cards-m28"></div>
     <div class="lesson-nav">
       <button type="button" class="btn btn-pine" data-nav="m27">Back: Module 27 — Describing People &amp; Things</button>
+      <button type="button" class="btn btn-pine" data-nav="m29">Next: Module 29 — Passive Voice: Things Done to You</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 29 ================= -->
+<main id="view-m29" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 29 — Passive Voice: Things Done to You</h2>
+      <span class="week">Stage 3 · Week 29 · Days 197–203</span>
+    </div>
+    <p class="sec-lede">Until now, you have mostly said what you do. This week turns the sentence around: what was done to you, what happened to you, and what is made or used around you. The passive is very common in daily life in Japan — at work, at city hall, and in formal writing.</p>
+    <div class="cards" id="cards-m29"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m28">Back: Module 28 — Real Conversation Capstone</button>
+      <button type="button" class="btn btn-pine" data-nav="m30">Next: Module 30 — Making &amp; Letting: Causative, Deeper</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 30 ================= -->
+<main id="view-m30" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 30 — Making &amp; Letting: Causative, Deeper</h2>
+      <span class="week">Stage 3 · Week 30 · Days 204–210</span>
+    </div>
+    <p class="sec-lede">On Day 182 you learned 〜させてください (~sasete kudasai — &quot;please let me…&quot;). This week goes deeper into the same causative form: making or letting someone do something, being allowed to do something yourself, the humble workplace phrase 〜させていただきます (~sasete itadakimasu — &quot;allow me to…&quot;), and even being made to do something you did not want to do. Watch the particles carefully — に and を change places depending on the verb.</p>
+    <div class="cards" id="cards-m30"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m29">Back: Module 29 — Passive Voice: Things Done to You</button>
+      <button type="button" class="btn btn-pine" data-nav="m31">Next: Module 31 — Keigo 1: Respectful Language</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 31 ================= -->
+<main id="view-m31" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 31 — Keigo 1: Respectful Language</h2>
+      <span class="week">Stage 3 · Week 31 · Days 211–217</span>
+    </div>
+    <p class="sec-lede">Keigo is the polite language of Japanese workplaces, shops, and schools. This week is respectful language （尊敬語 sonkeigo): special words and patterns that raise the other person — your boss, a customer, a teacher. The one rule that matters most: respectful forms are only for the other person&#x27;s actions, never for your own. For your own actions you keep the plain polite ます-form this week; next week (Module 32) adds the humble forms for talking about yourself. The same care applies to your own side: when you speak to an outsider, you do not raise your own company or family either.</p>
+    <div class="cards" id="cards-m31"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m30">Back: Module 30 — Making &amp; Letting: Causative, Deeper</button>
+      <button type="button" class="btn btn-pine" data-nav="m32">Next: Module 32 — Keigo 2: Humble Language</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 32 ================= -->
+<main id="view-m32" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 32 — Keigo 2: Humble Language</h2>
+      <span class="week">Stage 3 · Week 32 · Days 218–224</span>
+    </div>
+    <p class="sec-lede">Module 31 raised the other person: respectful forms for what a boss, a teacher, or a customer does. This week does the opposite — humble forms lower you and your side. The rule for the whole week: humble forms are only for your own actions (or your company&#x27;s), never for the boss&#x27;s or the customer&#x27;s. Mixing the two directions is the most common keigo mistake, so most lessons contrast the pair.</p>
+    <div class="cards" id="cards-m32"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m31">Back: Module 31 — Keigo 1: Respectful Language</button>
+      <button type="button" class="btn btn-pine" data-nav="m33">Next: Module 33 — Reported Speech: What People Said</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 33 ================= -->
+<main id="view-m33" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 33 — Reported Speech: What People Said</h2>
+      <span class="week">Stage 3 · Week 33 · Days 225–231</span>
+    </div>
+    <p class="sec-lede">At work and in daily life in Japan, you constantly pass on what other people said: a coworker is taking tomorrow off, you heard prices are high, you were told to come early. This week teaches how to report speech and questions. The key rule all week: inside the reported part, use the plain form; the outside of the sentence stays polite. One day (Day 230) is casual speech for friends only, and it is labeled clearly.</p>
+    <div class="cards" id="cards-m33"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m32">Back: Module 32 — Keigo 2: Humble Language</button>
+      <button type="button" class="btn btn-pine" data-nav="m34">Next: Module 34 — Effort, Change &amp; Prepared States</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 34 ================= -->
+<main id="view-m34" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 34 — Effort, Change &amp; Prepared States</h2>
+      <span class="week">Stage 3 · Week 34 · Days 232–238</span>
+    </div>
+    <p class="sec-lede">This week is about effort you keep making, changes you can see happening, and things that are already prepared. You will talk about healthy habits, the weather changing, rules at work, and someone who does nothing but one thing.</p>
+    <div class="cards" id="cards-m34"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m33">Back: Module 33 — Reported Speech: What People Said</button>
+      <button type="button" class="btn btn-pine" data-nav="m35">Next: Module 35 — Quantity, Limits &amp; Degree</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 35 ================= -->
+<main id="view-m35" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 35 — Quantity, Limits &amp; Degree</h2>
+      <span class="week">Stage 3 · Week 35 · Days 239–245</span>
+    </div>
+    <p class="sec-lede">This week is about how much, how far, and where the limit is: nothing but one thing, so much that something happens, the more the more, not only but also, and three ways to say &quot;even&quot; — さえ, でも, and まで.</p>
+    <div class="cards" id="cards-m35"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m34">Back: Module 34 — Effort, Change &amp; Prepared States</button>
+      <button type="button" class="btn btn-pine" data-nav="m36">Next: Module 36 — Wishes, Hopes &amp; Regret</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 36 ================= -->
+<main id="view-m36" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 36 — Wishes, Hopes &amp; Regret</h2>
+      <span class="week">Stage 3 · Week 36 · Days 246–252</span>
+    </div>
+    <p class="sec-lede">This week is about what you want, what you wanted, and what you wish had gone differently. You will talk about a long-held wish, a past wish that did not come true, two kinds of regret, wanting someone&#x27;s help, hoping for a good result, and asking what you should do.</p>
+    <div class="cards" id="cards-m36"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m35">Back: Module 35 — Quantity, Limits &amp; Degree</button>
+      <button type="button" class="btn btn-pine" data-nav="m37">Next: Module 37 — Work &amp; Business Japanese</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 37 ================= -->
+<main id="view-m37" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 37 — Work &amp; Business Japanese</h2>
+      <span class="week">Stage 3 · Week 37 · Days 253–259</span>
+    </div>
+    <p class="sec-lede">This week is the Japanese of the phone call, the email, and the workplace: the set phrases every office uses every day. They build on the keigo of Modules 31–32, so keep the direction straight — respectful forms for the other side (the customer, the client, the boss), humble forms for your own side. Learn these seven as ready-made blocks and you can open a call, state your business, ask for a check, apologize, accept a request, and promise a follow-up, all at a professional level.</p>
+    <div class="cards" id="cards-m37"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m36">Back: Module 36 — Wishes, Hopes &amp; Regret</button>
+      <button type="button" class="btn btn-pine" data-nav="m38">Next: Module 38 — Connecting Ideas</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 38 ================= -->
+<main id="view-m38" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 38 — Connecting Ideas</h2>
+      <span class="week">Stage 3 · Week 38 · Days 260–266</span>
+    </div>
+    <p class="sec-lede">One idea at a time is fine for basics, but real conversation connects ideas: adding reasons, giving examples instead of a complete list, warning about what happens if you do not act, and drawing a conclusion from the facts. This week gives you those connectors, one a day.</p>
+    <div class="cards" id="cards-m38"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m37">Back: Module 37 — Work &amp; Business Japanese</button>
+      <button type="button" class="btn btn-pine" data-nav="m39">Next: Module 39 — Conditions &amp; Consequences, Deeper</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 39 ================= -->
+<main id="view-m39" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 39 — Conditions &amp; Consequences, Deeper</h2>
+      <span class="week">Stage 3 · Week 39 · Days 267–273</span>
+    </div>
+    <p class="sec-lede">Conditions say what has to happen — or not happen — for something else to follow. This week goes deeper: negative conditions, suggestions, wishes, things that cannot be helped, and the formal words for &quot;in the case of&quot; and &quot;on the occasion of,&quot; finishing with &quot;every time.&quot;</p>
+    <div class="cards" id="cards-m39"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m38">Back: Module 38 — Connecting Ideas</button>
+      <button type="button" class="btn btn-pine" data-nav="m40">Next: Module 40 — Real Conversation Capstone 2</button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= MODULE 40 ================= -->
+<main id="view-m40" class="view" hidden>
+  <div class="wrap">
+    <a class="backlink" href="#/home" data-nav="home">← Back to home</a>
+    <div class="lesson-head" style="margin-top:14px">
+      <h2>Module 40 — Real Conversation Capstone 2</h2>
+      <span class="week">Stage 3 · Week 40 · Days 274–280</span>
+    </div>
+    <p class="sec-lede">The final capstone: real workplace conversation at one level up from Course 2 — opening a consultation with your boss, making soft requests, apologizing before you decline, explaining a company rule, confirming politely, promising a follow-up, and closing formally. Each day combines patterns from this course into scenes you will use at work every week.</p>
+    <div class="cards" id="cards-m40"></div>
+    <div class="lesson-nav">
+      <button type="button" class="btn btn-pine" data-nav="m39">Back: Module 39 — Conditions &amp; Consequences, Deeper</button>
       <button type="button" class="btn btn-pine" data-nav="library">See all phrases in the Library</button>
     </div>
   </div>
@@ -960,13 +1203,14 @@
       <h2>Phrase Library</h2>
       <span class="week">Every phrase, one place</span>
     </div>
-    <p class="sec-lede" style="margin-bottom:4px">All 196 lessons plus the 17 extra Basic Library phrases — Stage 1 Basics (Modules 1–16) and Stage 2 Speaking Patterns (Modules 17–28). Filter by module or search in Japanese, romaji, or English. Tap any phrase to open its full lesson.</p>
+    <p class="sec-lede" style="margin-bottom:4px">All 280 lessons plus the 17 extra Basic Library phrases — Stage 1 Basics (Modules 1–16), Stage 2 Speaking Patterns (Modules 17–28), and Stage 3 Workplace Japanese (Modules 29–40). Filter by module or search in Japanese, romaji, or English. Tap any phrase to open its full lesson.</p>
     <div class="lib-tools">
       <label class="sr-only" for="lib-search" style="position:absolute;left:-9999px">Search phrases</label>
       <input class="lib-search" id="lib-search" type="search" placeholder="Search — try “thank”, “ikura”, or ありがとう" autocomplete="off" />
       <div class="stage-switch" role="group" aria-label="Library stage">
         <button type="button" class="stage-btn" data-lib-stage="1" aria-pressed="true">Stage 1 · Basics</button>
         <button type="button" class="stage-btn" data-lib-stage="2" aria-pressed="false">Stage 2 · Speaking Patterns</button>
+        <button type="button" class="stage-btn" data-lib-stage="3" aria-pressed="false">Stage 3 · Workplace Japanese</button>
       </div>
       <div class="chips" role="group" aria-label="Filter by module">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">All phrases</button>
@@ -999,9 +1243,22 @@
         <button type="button" class="chip" data-filter="m26" data-stage="2" aria-pressed="false" hidden>Module 26 · Giving, Receiving &amp; Favors</button>
         <button type="button" class="chip" data-filter="m27" data-stage="2" aria-pressed="false" hidden>Module 27 · Describing People &amp; Things</button>
         <button type="button" class="chip" data-filter="m28" data-stage="2" aria-pressed="false" hidden>Module 28 · Real Conversation Capstone</button>
+        <button type="button" class="chip" data-filter="m29" data-stage="3" aria-pressed="false" hidden>Module 29 · Passive Voice: Things Done to You</button>
+        <button type="button" class="chip" data-filter="m30" data-stage="3" aria-pressed="false" hidden>Module 30 · Making &amp; Letting: Causative, Deeper</button>
+        <button type="button" class="chip" data-filter="m31" data-stage="3" aria-pressed="false" hidden>Module 31 · Keigo 1: Respectful Language</button>
+        <button type="button" class="chip" data-filter="m32" data-stage="3" aria-pressed="false" hidden>Module 32 · Keigo 2: Humble Language</button>
+        <button type="button" class="chip" data-filter="m33" data-stage="3" aria-pressed="false" hidden>Module 33 · Reported Speech: What People Said</button>
+        <button type="button" class="chip" data-filter="m34" data-stage="3" aria-pressed="false" hidden>Module 34 · Effort, Change &amp; Prepared States</button>
+        <button type="button" class="chip" data-filter="m35" data-stage="3" aria-pressed="false" hidden>Module 35 · Quantity, Limits &amp; Degree</button>
+        <button type="button" class="chip" data-filter="m36" data-stage="3" aria-pressed="false" hidden>Module 36 · Wishes, Hopes &amp; Regret</button>
+        <button type="button" class="chip" data-filter="m37" data-stage="3" aria-pressed="false" hidden>Module 37 · Work &amp; Business Japanese</button>
+        <button type="button" class="chip" data-filter="m38" data-stage="3" aria-pressed="false" hidden>Module 38 · Connecting Ideas</button>
+        <button type="button" class="chip" data-filter="m39" data-stage="3" aria-pressed="false" hidden>Module 39 · Conditions &amp; Consequences, Deeper</button>
+        <button type="button" class="chip" data-filter="m40" data-stage="3" aria-pressed="false" hidden>Module 40 · Real Conversation Capstone 2</button>
       </div>
       <p class="lib-count" id="lib-count" aria-live="polite"></p>
       <p class="lib-count" id="lib-stage2-status" role="status" hidden></p>
+      <p class="lib-count" id="lib-stage3-status" role="status" hidden></p>
     </div>
     <div class="lib-grid" id="lib-grid"></div>
     <div class="lib-empty" id="lib-empty" hidden>No phrases match that search yet. Try a shorter word — or browse “All phrases”.</div>
@@ -1197,7 +1454,9 @@ var M16 = [
  {n:112, day:true, jp:"楽しみにしています", ro:"Tanoshimi ni shite imasu", en:"I'm looking forward to it", use:"Say it when plans are set — to friends, coworkers, anyone. It closes the conversation warmly."}
 ];
 /* Stage 2 lesson data (Modules 17–28) lives in stage2-data.js and
-   loads on demand — see ensureStage2() below. */
+   loads on demand — see ensureStage2() below.
+   Stage 3 lesson data (Modules 29–40) lives in stage3-data.js and
+   loads on demand — see ensureStage3() below. */
 var MODULES = [
  {num:1, title:"Survival Basics", desc:"Week 1 · 7 phrases — greetings, thanks, and getting un-stuck.", route:"m1", badge:"Start learning", cls:"badge-live"},
  {num:2, title:"Numbers & Money", desc:"Week 2 · 7 lessons — counting, prices, change, and paying by card.", route:"m2", badge:"Start learning", cls:"badge-live"},
@@ -1231,7 +1490,21 @@ var MODULES2 = [
  {num:27, title:"Describing People & Things", desc:"Week 27 · 7 lessons — describing people and things with a whole clause.", route:"m27", badge:"Start learning", cls:"badge-live"},
  {num:28, title:"Real Conversation Capstone", desc:"Week 28 · 7 lessons — real conversation — phone calls, messages, and changing plans.", route:"m28", badge:"Start learning", cls:"badge-live"}
 ];
-var MOD_LABEL = { m1:"Module 1 · Survival Basics", basic:"Basic Library", m2:"Module 2 · Numbers & Money", m3:"Module 3 · Days & Time", m4:"Module 4 · Trains & Transport", m5:"Module 5 · Konbini & Restaurants", m6:"Module 6 · Work & School", m7:"Module 7 · City Hall & Daily Life", m8:"Module 8 · Health & Emergencies", m9:"Module 9 · Home & Neighbourhood", m10:"Module 10 · Directions & Places", m11:"Module 11 · Shopping & Services", m12:"Module 12 · Social & Feelings", m13:"Module 13 · Past & Plans", m14:"Module 14 · Wants & Opinions", m15:"Module 15 · Requests & Permission", m16:"Module 16 · Making Plans Together", m17:"Module 17 · Doing Things Now & In Order", m18:"Module 18 · Can Do & Can't Do", m19:"Module 19 · Reasons & Explanations", m20:"Module 20 · Comparing & Choosing", m21:"Module 21 · Experience & Change", m22:"Module 22 · Plans, Intentions & Decisions", m23:"Module 23 · Advice & Obligation", m24:"Module 24 · Guessing & How Things Seem", m25:"Module 25 · Conditions: If & When", m26:"Module 26 · Giving, Receiving & Favors", m27:"Module 27 · Describing People & Things", m28:"Module 28 · Real Conversation Capstone" };
+var MODULES3 = [
+ {num:29, title:"Passive Voice: Things Done to You", desc:"Week 29 · 7 lessons — the passive — what was done to you, and what is made around you.", route:"m29", badge:"Start learning", cls:"badge-live"},
+ {num:30, title:"Making & Letting: Causative, Deeper", desc:"Week 30 · 7 lessons — making and letting — causative, permission, and させていただきます.", route:"m30", badge:"Start learning", cls:"badge-live"},
+ {num:31, title:"Keigo 1: Respectful Language", desc:"Week 31 · 7 lessons — keigo 1 — respectful language for bosses, customers, and teachers.", route:"m31", badge:"Start learning", cls:"badge-live"},
+ {num:32, title:"Keigo 2: Humble Language", desc:"Week 32 · 7 lessons — keigo 2 — humble language for talking about yourself politely.", route:"m32", badge:"Start learning", cls:"badge-live"},
+ {num:33, title:"Reported Speech: What People Said", desc:"Week 33 · 7 lessons — reported speech — what people said, heard, and told you to do.", route:"m33", badge:"Start learning", cls:"badge-live"},
+ {num:34, title:"Effort, Change & Prepared States", desc:"Week 34 · 7 lessons — effort, change, and prepared states — habits and rules.", route:"m34", badge:"Start learning", cls:"badge-live"},
+ {num:35, title:"Quantity, Limits & Degree", desc:"Week 35 · 7 lessons — quantity, limits, and degree — only, even, and the more the more.", route:"m35", badge:"Start learning", cls:"badge-live"},
+ {num:36, title:"Wishes, Hopes & Regret", desc:"Week 36 · 7 lessons — wishes, hopes, and regret — I wish I had, and what should I do?", route:"m36", badge:"Start learning", cls:"badge-live"},
+ {num:37, title:"Work & Business Japanese", desc:"Week 37 · 7 lessons — work and business Japanese — greetings, apologies, and formal phrases.", route:"m37", badge:"Start learning", cls:"badge-live"},
+ {num:38, title:"Connecting Ideas", desc:"Week 38 · 7 lessons — connecting ideas — and what's more, things like, and that's why.", route:"m38", badge:"Start learning", cls:"badge-live"},
+ {num:39, title:"Conditions & Consequences, Deeper", desc:"Week 39 · 7 lessons — conditions and consequences, deeper — if not, in the case of, every time.", route:"m39", badge:"Start learning", cls:"badge-live"},
+ {num:40, title:"Real Conversation Capstone 2", desc:"Week 40 · 7 lessons — real conversation — consulting, confirming, and formal closings.", route:"m40", badge:"Start learning", cls:"badge-live"}
+];
+var MOD_LABEL = { m1:"Module 1 · Survival Basics", basic:"Basic Library", m2:"Module 2 · Numbers & Money", m3:"Module 3 · Days & Time", m4:"Module 4 · Trains & Transport", m5:"Module 5 · Konbini & Restaurants", m6:"Module 6 · Work & School", m7:"Module 7 · City Hall & Daily Life", m8:"Module 8 · Health & Emergencies", m9:"Module 9 · Home & Neighbourhood", m10:"Module 10 · Directions & Places", m11:"Module 11 · Shopping & Services", m12:"Module 12 · Social & Feelings", m13:"Module 13 · Past & Plans", m14:"Module 14 · Wants & Opinions", m15:"Module 15 · Requests & Permission", m16:"Module 16 · Making Plans Together", m17:"Module 17 · Doing Things Now & In Order", m18:"Module 18 · Can Do & Can't Do", m19:"Module 19 · Reasons & Explanations", m20:"Module 20 · Comparing & Choosing", m21:"Module 21 · Experience & Change", m22:"Module 22 · Plans, Intentions & Decisions", m23:"Module 23 · Advice & Obligation", m24:"Module 24 · Guessing & How Things Seem", m25:"Module 25 · Conditions: If & When", m26:"Module 26 · Giving, Receiving & Favors", m27:"Module 27 · Describing People & Things", m28:"Module 28 · Real Conversation Capstone", m29:"Module 29 · Passive Voice: Things Done to You", m30:"Module 30 · Making & Letting: Causative, Deeper", m31:"Module 31 · Keigo 1: Respectful Language", m32:"Module 32 · Keigo 2: Humble Language", m33:"Module 33 · Reported Speech: What People Said", m34:"Module 34 · Effort, Change & Prepared States", m35:"Module 35 · Quantity, Limits & Degree", m36:"Module 36 · Wishes, Hopes & Regret", m37:"Module 37 · Work & Business Japanese", m38:"Module 38 · Connecting Ideas", m39:"Module 39 · Conditions & Consequences, Deeper", m40:"Module 40 · Real Conversation Capstone 2" };
 
 function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1344,7 +1617,8 @@ renderCards("cards-m13", M13, "m13");
 renderCards("cards-m14", M14, "m14");
 renderCards("cards-m15", M15, "m15");
 renderCards("cards-m16", M16, "m16");
-/* Stage 2 cards render in stage2Ready(), after stage2-data.js loads. */
+/* Stage 2 cards render in stage2Ready(), after stage2-data.js loads.
+   Stage 3 cards render in stage3Ready(), after stage3-data.js loads. */
 
 /* Course map */
 function renderMap(elId, list){
@@ -1359,6 +1633,7 @@ function renderMap(elId, list){
 }
 renderMap("course-map", MODULES);
 renderMap("course-map-2", MODULES2);
+renderMap("course-map-3", MODULES3);
 
 /* Practice counters + speaker buttons (event delegation) */
 document.addEventListener("click", function(ev){
@@ -1412,7 +1687,8 @@ M13.forEach(function(l){ ALL.push({l:l, mod:"m13"}); });
 M14.forEach(function(l){ ALL.push({l:l, mod:"m14"}); });
 M15.forEach(function(l){ ALL.push({l:l, mod:"m15"}); });
 M16.forEach(function(l){ ALL.push({l:l, mod:"m16"}); });
-/* Stage 2 entries join ALL in stage2Ready(), after stage2-data.js loads. */
+/* Stage 2 entries join ALL in stage2Ready(), after stage2-data.js loads.
+   Stage 3 entries join ALL in stage3Ready(), after stage3-data.js loads. */
 var libFilter = "all", libQuery = "";
 var pendingCard = null;
 
@@ -1437,20 +1713,21 @@ function renderLibrary(){
       '<span class="le">' + esc(l.en) + '</span>' +
       '<span class="lm">' + esc(MOD_LABEL[item.mod]) + '</span></button>';
   }).join("");
-  document.getElementById("lib-empty").hidden = shown.length !== 0 || stage2State === "loading";
-  document.getElementById("lib-count").textContent = "Showing " + shown.length + " of 213 phrases";
+  document.getElementById("lib-empty").hidden = shown.length !== 0 || stage2State === "loading" || stage3State === "loading";
+  document.getElementById("lib-count").textContent = "Showing " + shown.length + " of 297 phrases";
 }
 renderLibrary();
 
 var searchEl = document.getElementById("lib-search");
 if (searchEl){
-  searchEl.addEventListener("input", function(){ libQuery = searchEl.value; ensureStage2(); renderLibrary(); });
+  searchEl.addEventListener("input", function(){ libQuery = searchEl.value; ensureStage2(); ensureStage3(); renderLibrary(); });
 }
 var chips = document.querySelectorAll(".chip[data-filter]");
 for (var c = 0; c < chips.length; c++){
   chips[c].addEventListener("click", function(){
     libFilter = this.getAttribute("data-filter");
     if (this.getAttribute("data-stage") === "2") ensureStage2();
+    if (this.getAttribute("data-stage") === "3") ensureStage3();
     for (var k = 0; k < chips.length; k++){ chips[k].setAttribute("aria-pressed", chips[k] === this ? "true" : "false"); }
     renderLibrary();
   });
@@ -1508,6 +1785,7 @@ function stage2Ready(){
     renderCards("cards-m" + n, lessons, "m" + n);
     lessons.forEach(function(l){ ALL.push({l:l, mod:"m" + n}); });
   }
+  sortAllLessons();
   setStage2Status("");
   renderLibrary();
   if (pendingCard){
@@ -1553,10 +1831,109 @@ document.addEventListener("click", function(ev){
   if (retry) ensureStage2();
 });
 
+/* ---------------- Stage 3 lazy load (stage3-data.js) ----------------
+   Stage 3 lesson data (Modules 29–40, Days 197–280) is not in this file,
+   so the first load stays light. It downloads once, the first time Stage 3
+   is needed: choosing Stage 3 in the logo menu, opening a Stage 3 module
+   (including a #/m29-style deep link), or using the Phrase Library (its
+   "All phrases" view and search cover every lesson). */
+var stage3State = "idle"; /* idle | loading | loaded | error */
+var stage3Attempts = 0;
+
+function sortAllLessons(){
+  /* Keep library order stable whichever stage data arrives first. */
+  function order(item){
+    if (item.mod === "basic") return 1.5;
+    return parseInt(item.mod.slice(1), 10);
+  }
+  ALL.sort(function(a, b){
+    return (order(a) - order(b)) || (a.l.n - b.l.n);
+  });
+}
+function stage3Containers(){
+  var list = [];
+  for (var n = 29; n <= 40; n++){
+    var el = document.getElementById("cards-m" + n);
+    if (el) list.push(el);
+  }
+  return list;
+}
+function setStage3Status(html){
+  var el = document.getElementById("lib-stage3-status");
+  if (!el) return;
+  if (html){ el.innerHTML = html; el.hidden = false; }
+  else { el.innerHTML = ""; el.hidden = true; }
+}
+function stage3LoadingUI(){
+  stage3Containers().forEach(function(el){
+    el.innerHTML = '<p class="stage3-loading" role="status">Loading Stage 3 lessons…</p>';
+  });
+  setStage3Status("Loading Stage 3 lessons…");
+}
+function stage3ErrorUI(){
+  var msg = '<div class="stage3-error" role="alert">' +
+    '<p>Stage 3 lessons could not load. Check your connection and try again.</p>' +
+    '<button type="button" class="btn btn-pine" data-stage3-retry>Try again</button></div>';
+  stage3Containers().forEach(function(el){ el.innerHTML = msg; });
+  setStage3Status('Stage 3 lessons could not load. ' +
+    '<button type="button" class="stage3-retry-link" data-stage3-retry>Try again</button>');
+}
+function stage3Ready(){
+  for (var n = 29; n <= 40; n++){
+    var lessons = window["M" + n];
+    renderCards("cards-m" + n, lessons, "m" + n);
+    lessons.forEach(function(l){ ALL.push({l:l, mod:"m" + n}); });
+  }
+  sortAllLessons();
+  setStage3Status("");
+  renderLibrary();
+  if (pendingCard){
+    var target = document.getElementById(pendingCard);
+    if (target){
+      pendingCard = null;
+      setTimeout(function(){
+        target.scrollIntoView({block:"start"});
+        target.style.borderColor = "var(--gold)";
+        target.style.boxShadow = "0 0 0 3px var(--gold-soft), var(--shadow)";
+      }, 60);
+    }
+  }
+}
+function ensureStage3(){
+  if (stage3State === "loading" || stage3State === "loaded") return;
+  stage3State = "loading";
+  stage3Attempts++;
+  stage3LoadingUI();
+  var s = document.createElement("script");
+  s.src = "stage3-data.js?v=1" + (stage3Attempts > 1 ? "&r=" + stage3Attempts : "");
+  s.onload = function(){
+    var ok = true;
+    for (var n = 29; n <= 40; n++){
+      if (!window["M" + n] || window["M" + n].length !== 7) ok = false;
+    }
+    if (ok){
+      stage3State = "loaded";
+      stage3Ready();
+    } else {
+      stage3State = "error";
+      stage3ErrorUI();
+    }
+  };
+  s.onerror = function(){
+    stage3State = "error";
+    stage3ErrorUI();
+  };
+  document.head.appendChild(s);
+}
+document.addEventListener("click", function(ev){
+  var retry = ev.target.closest ? ev.target.closest("[data-stage3-retry]") : null;
+  if (retry) ensureStage3();
+});
+
 /* ---------------- Stage menu (logo menu groups + pill row) ----------------
    The stage options live in the logo menu as expandable groups; there is
    no switcher bar in the header. currentStage drives the pill row;
-   expandedStage is the group open in the menu (null = both collapsed).
+   expandedStage is the group open in the menu (null = all collapsed).
    Opening the menu expands the current stage's group. */
 var currentStage = "1";
 var expandedStage = "1";
@@ -1574,6 +1951,7 @@ function renderStageMenu(){
 }
 function setStage(stage){
   if (String(stage) === "2") ensureStage2();
+  if (String(stage) === "3") ensureStage3();
   currentStage = String(stage);
   expandedStage = currentStage;
   renderStageMenu();
@@ -1588,7 +1966,7 @@ for (var sb = 0; sb < bmStageBtns.length; sb++){
     var stage = this.getAttribute("data-bm-stage");
     if (expandedStage === stage){
       /* Tapping the open group collapses it; it stays the current stage
-         (and Stage 2 still starts loading — it was chosen). */
+         (and its stage data still starts loading — it was chosen). */
       setStage(stage);
       expandedStage = null;
       renderStageMenu();
@@ -1602,6 +1980,7 @@ for (var lb = 0; lb < libStageBtns.length; lb++){
   libStageBtns[lb].addEventListener("click", function(){
     var stage = this.getAttribute("data-lib-stage");
     if (stage === "2") ensureStage2();
+    if (stage === "3") ensureStage3();
     for (var k = 0; k < libStageBtns.length; k++){
       libStageBtns[k].setAttribute("aria-pressed", libStageBtns[k] === this ? "true" : "false");
     }
@@ -1647,15 +2026,18 @@ if (brandBtn && brandMenu){
 }
 
 /* ---------------- Router ---------------- */
-var ROUTES = ["home","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15","m16","m17","m18","m19","m20","m21","m22","m23","m24","m25","m26","m27","m28","basic","library"];
+var ROUTES = ["home","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","m14","m15","m16","m17","m18","m19","m20","m21","m22","m23","m24","m25","m26","m27","m28","m29","m30","m31","m32","m33","m34","m35","m36","m37","m38","m39","m40","basic","library"];
 function currentRoute(){
   var h = (location.hash || "").replace(/^#\/?/, "").split("/")[0];
   return ROUTES.indexOf(h) !== -1 ? h : "home";
 }
 function show(route){
   var stageMatch = /^m(\d+)$/.exec(route);
-  if (stageMatch) setStage(parseInt(stageMatch[1], 10) >= 17 ? 2 : 1);
-  if (route === "library") ensureStage2();
+  if (stageMatch){
+    var modNum = parseInt(stageMatch[1], 10);
+    setStage(modNum >= 29 ? 3 : (modNum >= 17 ? 2 : 1));
+  }
+  if (route === "library"){ ensureStage2(); ensureStage3(); }
   ROUTES.forEach(function(r){
     var v = document.getElementById("view-" + r);
     if (v) v.hidden = (r !== route);
