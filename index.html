@@ -275,12 +275,23 @@
   .stage4-error p{margin:0 0 16px}
   .stage4-retry-link{background:none;border:none;color:var(--pine);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
   @media (prefers-color-scheme: dark){ .stage4-retry-link{color:#bcd8c2} }
-  .bm-lang{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
-  .bm-lang-label{font-size:16px}
-  .bm-lang-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:36px}
-  .bm-lang-btn[aria-pressed="true"]{background:var(--gold);color:#1d2b25;border-color:var(--gold)}
-  .bm-lang-status{font-size:13px;color:var(--muted);flex-basis:100%}
-  .bm-lang-status button{font:inherit;font-weight:700;color:var(--pine);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px}
+  .lang-dd{position:relative;order:3;margin-left:auto;flex:0 0 auto}
+  nav.mainnav{order:2}
+  @media (max-width:760px){ nav.mainnav{order:4;flex-basis:100%} }
+  .lang-dd-btn{display:flex;align-items:center;gap:7px;background:rgba(243,239,226,.07);border:1px solid rgba(207,166,74,.45);color:#f3efe2;font:inherit;font-size:14.5px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px;max-width:44vw}
+  .lang-dd-btn:hover{border-color:rgba(207,166,74,.75);background:rgba(207,166,74,.16)}
+  .lang-dd-current{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lang-dd-caret{color:var(--gold-bright);font-size:13px;flex:0 0 auto}
+  .lang-dd-menu{position:absolute;top:calc(100% + 10px);right:0;width:min(248px,86vw);max-height:min(72vh,520px);overflow-y:auto;background:var(--pine-deep);border:1px solid rgba(207,166,74,.45);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:70}
+  .lang-dd-menu[hidden]{display:none!important}
+  .lang-dd-item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:none;color:#e9e4d2;font:inherit;font-size:15px;font-weight:600;text-align:left;padding:10px 12px;border-radius:9px;cursor:pointer;min-height:44px}
+  .lang-dd-item:hover{background:rgba(207,166,74,.18)}
+  .lang-dd-item[aria-pressed="true"]{background:var(--gold);color:#231a05;font-weight:700}
+  .lang-dd-check{opacity:0;font-weight:700;flex:0 0 auto}
+  .lang-dd-item[aria-pressed="true"] .lang-dd-check{opacity:1}
+  .lang-dd-status{position:absolute;top:calc(100% + 10px);right:0;width:min(300px,86vw);background:var(--surface);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.3);z-index:71}
+  .lang-dd-status:empty{display:none}
+  .lang-dd-status button{font:inherit;font-weight:700;color:var(--gold-ink);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px;min-height:36px}
   .nb-lang-note{background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold-ink);border-radius:12px;padding:10px 14px;font-weight:600;margin:14px 0}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5760514840075915" crossorigin="anonymous"></script>
@@ -303,13 +314,6 @@
       </button>
       <div class="brand-menu" id="brand-menu" hidden>
         <button type="button" class="bm-item plain" data-nav="home">Home</button>
-        <div class="bm-sep"></div>
-        <div class="bm-lang" role="group" aria-label="Language / Wika">
-          <span class="bm-lang-label" aria-hidden="true">🌐</span>
-          <button type="button" class="bm-lang-btn" data-lang="en" aria-pressed="true">English</button>
-          <button type="button" class="bm-lang-btn" data-lang="tl" aria-pressed="false">Tagalog</button>
-          <span class="bm-lang-status" id="bm-lang-status" role="status"></span>
-        </div>
         <div class="bm-sep"></div>
         <button type="button" class="bm-stage" data-bm-stage="1" aria-expanded="true" aria-controls="bm-stage-1"><span>Stage 1 — Basics</span><span class="bm-caret" aria-hidden="true">▾</span></button>
         <div class="bm-group" id="bm-stage-1">
@@ -382,6 +386,22 @@
         <button type="button" class="bm-item plain" data-nav="basic">Basic Library — 24 starter phrases</button>
         <button type="button" class="bm-item plain" data-nav="library">Phrase Library — all 381 phrases</button>
       </div>
+    </div>
+    <div class="lang-dd" id="lang-dd">
+      <button type="button" class="lang-dd-btn" id="lang-dd-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-dd-menu" aria-label="Language">
+        <span aria-hidden="true">🌐</span><span class="lang-dd-current" id="lang-dd-current">English</span><span class="lang-dd-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-dd-menu" id="lang-dd-menu" role="menu" aria-label="Language" hidden>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="true" data-lang="en" aria-pressed="true"><span class="lang-dd-name">English</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="false" data-lang="tl" aria-pressed="false"><span class="lang-dd-name">Tagalog</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="false" data-lang="vi" aria-pressed="false"><span class="lang-dd-name">Tiếng Việt</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="false" data-lang="id" aria-pressed="false"><span class="lang-dd-name">Bahasa Indonesia</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="false" data-lang="ne" aria-pressed="false"><span class="lang-dd-name">नेपाली</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="false" data-lang="my" aria-pressed="false"><span class="lang-dd-name">မြန်မာ</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="false" data-lang="pt" aria-pressed="false"><span class="lang-dd-name">Português</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+        <button type="button" class="lang-dd-item" role="menuitemradio" aria-checked="false" data-lang="zh" aria-pressed="false"><span class="lang-dd-name">中文（简体）</span><span class="lang-dd-check" aria-hidden="true">✓</span></button>
+      </div>
+      <span class="lang-dd-status" id="bm-lang-status" role="status"></span>
     </div>
     <nav class="mainnav" aria-label="Main">
       <button type="button" data-nav="home">Home</button>
@@ -1547,67 +1567,109 @@
 (function(){
 "use strict";
 
-/* ---------------- Language: English master + lazy Tagalog (Phase A) ----------------
-   Tagalog data (lang/tl-stage1.js) downloads only when Tagalog is chosen.
-   Japanese/romaji always come from the master arrays; only explanation
-   text is localized. Stages 2-4 stay English with a Tagalog note. */
-var nbLang = "en";
-var nbTlState = "idle"; /* idle | loading | loaded | error */
-var nbTlAttempts = 0;
-var nbOrigText = []; /* [{node, text}] static strings replaced by dictionary */
+/* ---------------- Language: English master + 7 lazy Stage 1 languages ----------------
+   Tagalog/Vietnamese/Indonesian/Nepali/Burmese/Portuguese/Chinese data
+   (lang/{code}-stage1.js) downloads only when that language is chosen, and
+   only the chosen file. Japanese/romaji always come from the master arrays;
+   only explanation text is localized. Stages 2-4 stay English with a note
+   banner in the chosen language. Switching languages always restores the
+   static English text first, then applies the new dictionary (no stacking);
+   back to English restores the original text exactly. */
+var NB_LANGS = {
+  en: { html: "en" },
+  tl: { html: "tl",    global: "NB_TL", file: "lang/tl-stage1.js",
+        loading: "Nilo-load ang Tagalog…",
+        error: "Hindi ma-load ang Tagalog. Suriin ang iyong koneksyon at subukan ulit.",
+        tryAgain: "Subukan ulit" },
+  vi: { html: "vi",    global: "NB_VI", file: "lang/vi-stage1.js",
+        loading: "Đang tải tiếng Việt…",
+        error: "Không tải được tiếng Việt. Kiểm tra kết nối rồi thử lại.",
+        tryAgain: "Thử lại" },
+  id: { html: "id",    global: "NB_ID", file: "lang/id-stage1.js",
+        loading: "Memuat Bahasa Indonesia…",
+        error: "Bahasa Indonesia tidak dapat dimuat. Periksa koneksi Anda dan coba lagi.",
+        tryAgain: "Coba lagi" },
+  ne: { html: "ne",    global: "NB_NE", file: "lang/ne-stage1.js",
+        loading: "नेपाली लोड हुँदैछ…",
+        error: "नेपाली लोड हुन सकेन। आफ्नो जडान जाँच गरी फेरि प्रयास गर्नुहोस्।",
+        tryAgain: "फेरि प्रयास गर्नुहोस्" },
+  my: { html: "my",    global: "NB_MY", file: "lang/my-stage1.js",
+        loading: "မြန်မာဘာသာ ဖွင့်နေသည်…",
+        error: "မြန်မာဘာသာ ဖွင့်၍မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
+        tryAgain: "ထပ်ကြိုးစားပါ" },
+  pt: { html: "pt",    global: "NB_PT", file: "lang/pt-stage1.js",
+        loading: "Carregando Português…",
+        error: "Não foi possível carregar o Português. Verifique sua conexão e tente novamente.",
+        tryAgain: "Tentar novamente" },
+  zh: { html: "zh-CN", global: "NB_ZH", file: "lang/zh-stage1.js",
+        loading: "正在加载中文…",
+        error: "中文加载失败。请检查网络连接后重试。",
+        tryAgain: "重试" }
+};
+/* loading/error/tryAgain above are built in because they are shown before
+   (or instead of) the language file loading; they mirror each file's
+   langLoading/langError/tryAgain labels. */
+var nbLang = "en";        /* currently applied language */
+var nbData = null;        /* applied language data object, null for English */
+var nbState = {};         /* code -> idle | loading | loaded | error */
+var nbAttempts = {};      /* code -> load attempts (retry cache-bust) */
+var nbPending = null;     /* code the learner last asked for (race guard) */
+var nbOrigText = [];      /* [{node, text}] static strings replaced by dictionary */
 var nbOrigPlaceholder = null;
 var nbOrigTitle = document.title;
 function nbL(key, fallback){
-  if (nbLang === "tl" && window.NB_TL && NB_TL.labels[key]) return NB_TL.labels[key];
+  if (nbData && nbData.labels[key]) return nbData.labels[key];
   return fallback;
 }
 function nbLoc(lesson, mod, field){
-  if (nbLang === "tl" && window.NB_TL){
-    var m = NB_TL.lessons[mod];
+  if (nbData){
+    var m = nbData.lessons[mod];
     if (m && m[lesson.n] && m[lesson.n][field]) return m[lesson.n][field];
   }
   return lesson[field];
 }
 function nbModField(m, field){
-  if (nbLang === "tl" && window.NB_TL && NB_TL.modules[m.route] && NB_TL.modules[m.route][field]){
-    return NB_TL.modules[m.route][field];
+  if (nbData && nbData.modules[m.route] && nbData.modules[m.route][field]){
+    return nbData.modules[m.route][field];
   }
   return m[field];
 }
 function nbModLabel(mod){
-  if (nbLang === "tl" && window.NB_TL && NB_TL.modLabel[mod]) return NB_TL.modLabel[mod];
+  if (nbData && nbData.modLabel[mod]) return nbData.modLabel[mod];
   return MOD_LABEL[mod];
 }
 function nbDayTile(i, fallback){
-  if (nbLang === "tl" && window.NB_TL && NB_TL.daysTiles[i]) return NB_TL.daysTiles[i];
+  if (nbData && nbData.daysTiles[i]) return nbData.daysTiles[i];
   return fallback;
 }
 function nbApplyStatic(){
-  if (!window.NB_TL) return;
+  if (!nbData) return;
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode: function(node){
       var p = node.parentNode;
       if (!p) return NodeFilter.FILTER_REJECT;
       var tag = p.nodeName;
       if (tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
+      /* Never translate the switcher itself: native language names stay. */
+      if (p.closest && p.closest(".lang-dd")) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
   });
   var node;
   while ((node = walker.nextNode())){
     var trimmed = node.nodeValue.trim();
-    if (trimmed && NB_TL.ui[trimmed]){
+    if (trimmed && nbData.ui[trimmed]){
       nbOrigText.push({node: node, text: node.nodeValue});
-      node.nodeValue = node.nodeValue.replace(trimmed, NB_TL.ui[trimmed]);
+      node.nodeValue = node.nodeValue.replace(trimmed, nbData.ui[trimmed]);
     }
   }
   var search = document.getElementById("lib-search");
-  if (search && NB_TL.labels.searchPlaceholder){
+  if (search && nbData.labels.searchPlaceholder){
     nbOrigPlaceholder = search.getAttribute("placeholder");
-    search.setAttribute("placeholder", NB_TL.labels.searchPlaceholder);
+    search.setAttribute("placeholder", nbData.labels.searchPlaceholder);
   }
-  document.title = NB_TL.labels.title || nbOrigTitle;
-  document.documentElement.setAttribute("lang", "tl");
+  document.title = nbData.labels.title || nbOrigTitle;
+  document.documentElement.setAttribute("lang", NB_LANGS[nbLang].html);
 }
 function nbRestoreStatic(){
   nbOrigText.forEach(function(o){ o.node.nodeValue = o.text; });
@@ -1642,8 +1704,8 @@ function nbUpdateNotes(){
   var notes = document.querySelectorAll(".nb-lang-note");
   for (var i = 0; i < notes.length; i++){
     var key = notes[i].getAttribute("data-note-key");
-    notes[i].hidden = nbLang !== "tl";
-    if (nbLang === "tl" && window.NB_TL && NB_TL.labels[key]) notes[i].textContent = NB_TL.labels[key];
+    notes[i].hidden = !nbData;
+    if (nbData && nbData.labels[key]) notes[i].textContent = nbData.labels[key];
   }
 }
 function nbLangStatus(html){
@@ -1653,48 +1715,64 @@ function nbLangStatus(html){
 function nbSetLangButtons(){
   var btns = document.querySelectorAll("[data-lang]");
   for (var i = 0; i < btns.length; i++){
-    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang") === nbLang ? "true" : "false");
+    var active = btns[i].getAttribute("data-lang") === nbLang;
+    btns[i].setAttribute("aria-pressed", active ? "true" : "false");
+    btns[i].setAttribute("aria-checked", active ? "true" : "false");
+    if (active){
+      var cur = document.getElementById("lang-dd-current");
+      var nm = btns[i].querySelector(".lang-dd-name");
+      if (cur && nm) cur.textContent = nm.textContent;
+    }
   }
 }
-function nbApplyTl(){
-  nbLang = "tl";
-  nbApplyStatic();
+function nbApplyLang(code){
+  nbRestoreStatic(); /* English first: dictionaries never stack */
+  nbLang = code;
+  nbData = code === "en" ? null : window[NB_LANGS[code].global];
+  if (nbData) nbApplyStatic();
   nbRerender();
   nbSetLangButtons();
   nbLangStatus("");
-  try { localStorage.setItem("nb-lang", "tl"); } catch (e) {}
+  try { localStorage.setItem("nb-lang", code); } catch (e) {}
 }
-function nbSetLang(lang){
-  if (lang === "en"){
-    nbLang = "en";
-    nbRestoreStatic();
-    nbRerender();
-    nbSetLangButtons();
-    nbLangStatus("");
-    try { localStorage.setItem("nb-lang", "en"); } catch (e) {}
-    return;
-  }
-  if (nbTlState === "loaded"){ nbApplyTl(); return; }
-  if (nbTlState === "loading") return;
-  nbTlState = "loading";
-  nbTlAttempts++;
-  nbLangStatus("Loading Tagalog…");
+function nbValidData(d){
+  return !!(d && d.ui && d.labels && d.lessons && d.modules && d.modLabel &&
+            d.daysTiles && d.daysTiles.length === 7 &&
+            d.lessons.m1 && Object.keys(d.lessons.m1).length === 7 &&
+            d.lessons.basic && Object.keys(d.lessons.basic).length === 17);
+}
+function nbLangError(code){
+  var meta = NB_LANGS[code];
+  nbLangStatus(esc(meta.error) + " " +
+    '<button type="button" data-lang-retry="' + code + '">' + esc(meta.tryAgain) + "</button>");
+}
+function nbSetLang(code){
+  if (!NB_LANGS[code]) return;
+  nbPending = code;
+  if (code === "en"){ nbApplyLang("en"); return; }
+  if (nbState[code] === "loaded"){ nbApplyLang(code); return; }
+  if (nbState[code] === "loading") return;
+  nbState[code] = "loading";
+  nbAttempts[code] = (nbAttempts[code] || 0) + 1;
+  nbLangStatus(esc(NB_LANGS[code].loading));
   var s = document.createElement("script");
-  s.src = "lang/tl-stage1.js?v=1" + (nbTlAttempts > 1 ? "&r=" + nbTlAttempts : "");
+  s.src = NB_LANGS[code].file + "?v=1" + (nbAttempts[code] > 1 ? "&r=" + nbAttempts[code] : "");
   s.onload = function(){
-    var ok = window.NB_TL && NB_TL.lessons && NB_TL.lessons.m1 &&
-             Object.keys(NB_TL.lessons.m1).length === 7 &&
-             Object.keys(NB_TL.lessons.basic).length === 17;
-    if (ok){ nbTlState = "loaded"; nbApplyTl(); }
-    else { nbTlState = "error"; nbTlError(); }
+    if (nbValidData(window[NB_LANGS[code].global])){
+      nbState[code] = "loaded";
+      if (nbPending === code) nbApplyLang(code); /* ignore stale loads */
+    } else {
+      nbState[code] = "error";
+      if (nbPending === code) nbLangError(code);
+    }
   };
-  s.onerror = function(){ nbTlState = "error"; nbTlError(); };
+  s.onerror = function(){
+    nbState[code] = "error";
+    if (nbPending === code) nbLangError(code);
+  };
   document.head.appendChild(s);
 }
-function nbTlError(){
-  nbLangStatus('Tagalog could not load. Check your connection and try again. ' +
-    '<button type="button" data-lang-retry>' + esc(nbL('tryAgain','Try again')) + '</button>');
-}
+
 
 
 /* Facebook Page link — assembled at runtime from small pieces (share-safety rule). */
@@ -1819,7 +1897,7 @@ var M10 = [
  {n:65, day:true, jp:"左", ro:"Hidari", en:"Left", use:"Directions word #2: “Hidari ni magatte kudasai” = please turn left. Right and left together unlock every direction anyone gives you."},
  {n:66, day:true, jp:"まっすぐ", ro:"Massugu", en:"Straight ahead", use:"“Massugu itte kudasai” = please go straight. Station directions pair it with a distance: “Massugu 100 meetoru” = 100 metres straight ahead."},
  {n:67, day:true, jp:"ここから遠いですか？", ro:"Koko kara tooi desu ka?", en:"Is it far from here?", use:"The answer is often “Chikai desu” (it's near) — or a number of minutes, which is where Day 68 comes in."},
- {n:68, day:true, jp:"歩いて何分かかりますか？", ro:"Aruite nanpun kakarimasu ka?", en:"How many minutes does it take on foot?", use:"Walking time is how Japan measures distance — property listings quote it: 駅まで徒歩5分 = a 5-minute walk from the station."},
+ {n:68, day:true, jp:"歩いて何分かかりますか？", ro:"Aruite nanpun kakarimasu ka?", en:"How many minutes does it take on foot?", use:"Walking time is how Japan measures distance — property listings quote it: 駅まで徒歩5分 = a 5-minute walk to the station."},
  {n:69, day:true, jp:"郵便局はどこですか？", ro:"Yuubinkyoku wa doko desu ka?", en:"Where is the post office?", use:"Post offices also run Japan Post Bank and sell stamps — one building, many errands."},
  {n:70, day:true, jp:"近くにコンビニはありますか？", ro:"Chikaku ni konbini wa arimasu ka?", en:"Is there a convenience store nearby?", use:"The pattern “Chikaku ni ~ wa arimasu ka?” finds anything: swap in yakkyoku (pharmacy, Day 53) or ginkou (bank)."}
 ];
@@ -2608,7 +2686,7 @@ document.addEventListener("click", function(ev){
 });
 window.addEventListener("hashchange", function(){ show(currentRoute()); });
 
-/* Language switcher wiring + Stage 2-4 Tagalog notes + remembered choice */
+/* Language switcher wiring + Stage 2-4 note banners + remembered choice */
 (function(){
   function addNote(viewId, key){
     var view = document.getElementById(viewId);
@@ -2627,15 +2705,31 @@ window.addEventListener("hashchange", function(){ show(currentRoute()); });
   for (var n2 = 29; n2 <= 40; n2++) addNote("view-m" + n2, "noteStage3");
   for (var n3 = 41; n3 <= 52; n3++) addNote("view-m" + n3, "noteStage4");
   addNote("view-library", "noteLibrary");
+  var ddBtn = document.getElementById("lang-dd-btn");
+  var ddMenu = document.getElementById("lang-dd-menu");
+  function ddClose(){ if (ddMenu && !ddMenu.hidden){ ddMenu.hidden = true; ddBtn.setAttribute("aria-expanded", "false"); } }
+  if (ddBtn && ddMenu){
+    ddBtn.addEventListener("click", function(){
+      var open = ddMenu.hidden;
+      ddMenu.hidden = !open;
+      ddBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function(ev){
+      if (!ev.target.closest || !ev.target.closest("#lang-dd")) ddClose();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !ddMenu.hidden){ ddClose(); ddBtn.focus(); }
+    });
+  }
   document.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest("[data-lang]") : null;
-    if (btn){ nbSetLang(btn.getAttribute("data-lang")); return; }
+    if (btn){ ddClose(); nbSetLang(btn.getAttribute("data-lang")); return; }
     var retry = ev.target.closest ? ev.target.closest("[data-lang-retry]") : null;
-    if (retry) nbSetLang("tl");
+    if (retry) nbSetLang(retry.getAttribute("data-lang-retry"));
   });
   var stored = null;
   try { stored = localStorage.getItem("nb-lang"); } catch (e) {}
-  if (stored === "tl") nbSetLang("tl");
+  if (stored && stored !== "en" && NB_LANGS[stored]) nbSetLang(stored);
 })();
 
 show(currentRoute());
