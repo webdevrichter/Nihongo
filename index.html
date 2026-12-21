@@ -275,6 +275,13 @@
   .stage4-error p{margin:0 0 16px}
   .stage4-retry-link{background:none;border:none;color:var(--pine);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
   @media (prefers-color-scheme: dark){ .stage4-retry-link{color:#bcd8c2} }
+  .bm-lang{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
+  .bm-lang-label{font-size:16px}
+  .bm-lang-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:36px}
+  .bm-lang-btn[aria-pressed="true"]{background:var(--gold);color:#1d2b25;border-color:var(--gold)}
+  .bm-lang-status{font-size:13px;color:var(--muted);flex-basis:100%}
+  .bm-lang-status button{font:inherit;font-weight:700;color:var(--pine);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px}
+  .nb-lang-note{background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold-ink);border-radius:12px;padding:10px 14px;font-weight:600;margin:14px 0}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5760514840075915" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -296,6 +303,13 @@
       </button>
       <div class="brand-menu" id="brand-menu" hidden>
         <button type="button" class="bm-item plain" data-nav="home">Home</button>
+        <div class="bm-sep"></div>
+        <div class="bm-lang" role="group" aria-label="Language / Wika">
+          <span class="bm-lang-label" aria-hidden="true">🌐</span>
+          <button type="button" class="bm-lang-btn" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="bm-lang-btn" data-lang="tl" aria-pressed="false">Tagalog</button>
+          <span class="bm-lang-status" id="bm-lang-status" role="status"></span>
+        </div>
         <div class="bm-sep"></div>
         <button type="button" class="bm-stage" data-bm-stage="1" aria-expanded="true" aria-controls="bm-stage-1"><span>Stage 1 — Basics</span><span class="bm-caret" aria-hidden="true">▾</span></button>
         <div class="bm-group" id="bm-stage-1">
@@ -1533,6 +1547,156 @@
 (function(){
 "use strict";
 
+/* ---------------- Language: English master + lazy Tagalog (Phase A) ----------------
+   Tagalog data (lang/tl-stage1.js) downloads only when Tagalog is chosen.
+   Japanese/romaji always come from the master arrays; only explanation
+   text is localized. Stages 2-4 stay English with a Tagalog note. */
+var nbLang = "en";
+var nbTlState = "idle"; /* idle | loading | loaded | error */
+var nbTlAttempts = 0;
+var nbOrigText = []; /* [{node, text}] static strings replaced by dictionary */
+var nbOrigPlaceholder = null;
+var nbOrigTitle = document.title;
+function nbL(key, fallback){
+  if (nbLang === "tl" && window.NB_TL && NB_TL.labels[key]) return NB_TL.labels[key];
+  return fallback;
+}
+function nbLoc(lesson, mod, field){
+  if (nbLang === "tl" && window.NB_TL){
+    var m = NB_TL.lessons[mod];
+    if (m && m[lesson.n] && m[lesson.n][field]) return m[lesson.n][field];
+  }
+  return lesson[field];
+}
+function nbModField(m, field){
+  if (nbLang === "tl" && window.NB_TL && NB_TL.modules[m.route] && NB_TL.modules[m.route][field]){
+    return NB_TL.modules[m.route][field];
+  }
+  return m[field];
+}
+function nbModLabel(mod){
+  if (nbLang === "tl" && window.NB_TL && NB_TL.modLabel[mod]) return NB_TL.modLabel[mod];
+  return MOD_LABEL[mod];
+}
+function nbDayTile(i, fallback){
+  if (nbLang === "tl" && window.NB_TL && NB_TL.daysTiles[i]) return NB_TL.daysTiles[i];
+  return fallback;
+}
+function nbApplyStatic(){
+  if (!window.NB_TL) return;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node){
+      var p = node.parentNode;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      var tag = p.nodeName;
+      if (tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var node;
+  while ((node = walker.nextNode())){
+    var trimmed = node.nodeValue.trim();
+    if (trimmed && NB_TL.ui[trimmed]){
+      nbOrigText.push({node: node, text: node.nodeValue});
+      node.nodeValue = node.nodeValue.replace(trimmed, NB_TL.ui[trimmed]);
+    }
+  }
+  var search = document.getElementById("lib-search");
+  if (search && NB_TL.labels.searchPlaceholder){
+    nbOrigPlaceholder = search.getAttribute("placeholder");
+    search.setAttribute("placeholder", NB_TL.labels.searchPlaceholder);
+  }
+  document.title = NB_TL.labels.title || nbOrigTitle;
+  document.documentElement.setAttribute("lang", "tl");
+}
+function nbRestoreStatic(){
+  nbOrigText.forEach(function(o){ o.node.nodeValue = o.text; });
+  nbOrigText = [];
+  var search = document.getElementById("lib-search");
+  if (search && nbOrigPlaceholder !== null) search.setAttribute("placeholder", nbOrigPlaceholder);
+  nbOrigPlaceholder = null;
+  document.title = nbOrigTitle;
+  document.documentElement.setAttribute("lang", "en");
+}
+function nbRerender(){
+  var s1 = [M1,M2,M3,M4,M5,M6,M7,M8,M9,M10,M11,M12,M13,M14,M15,M16];
+  for (var n = 1; n <= 16; n++) renderCards("cards-m" + n, s1[n - 1], "m" + n);
+  renderCards("cards-basic", BASIC, "basic");
+  if (typeof stage2State !== "undefined" && stage2State === "loaded"){
+    for (var a = 17; a <= 28; a++) renderCards("cards-m" + a, window["M" + a], "m" + a);
+  }
+  if (typeof stage3State !== "undefined" && stage3State === "loaded"){
+    for (var b = 29; b <= 40; b++) renderCards("cards-m" + b, window["M" + b], "m" + b);
+  }
+  if (typeof stage4State !== "undefined" && stage4State === "loaded"){
+    for (var c = 41; c <= 52; c++) renderCards("cards-m" + c, window["M" + c], "m" + c);
+  }
+  renderMap("course-map", MODULES);
+  renderMap("course-map-2", MODULES2);
+  renderMap("course-map-3", MODULES3);
+  renderMap("course-map-4", MODULES4);
+  renderLibrary();
+  nbUpdateNotes();
+}
+function nbUpdateNotes(){
+  var notes = document.querySelectorAll(".nb-lang-note");
+  for (var i = 0; i < notes.length; i++){
+    var key = notes[i].getAttribute("data-note-key");
+    notes[i].hidden = nbLang !== "tl";
+    if (nbLang === "tl" && window.NB_TL && NB_TL.labels[key]) notes[i].textContent = NB_TL.labels[key];
+  }
+}
+function nbLangStatus(html){
+  var el = document.getElementById("bm-lang-status");
+  if (el) el.innerHTML = html || "";
+}
+function nbSetLangButtons(){
+  var btns = document.querySelectorAll("[data-lang]");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-lang") === nbLang ? "true" : "false");
+  }
+}
+function nbApplyTl(){
+  nbLang = "tl";
+  nbApplyStatic();
+  nbRerender();
+  nbSetLangButtons();
+  nbLangStatus("");
+  try { localStorage.setItem("nb-lang", "tl"); } catch (e) {}
+}
+function nbSetLang(lang){
+  if (lang === "en"){
+    nbLang = "en";
+    nbRestoreStatic();
+    nbRerender();
+    nbSetLangButtons();
+    nbLangStatus("");
+    try { localStorage.setItem("nb-lang", "en"); } catch (e) {}
+    return;
+  }
+  if (nbTlState === "loaded"){ nbApplyTl(); return; }
+  if (nbTlState === "loading") return;
+  nbTlState = "loading";
+  nbTlAttempts++;
+  nbLangStatus("Loading Tagalog…");
+  var s = document.createElement("script");
+  s.src = "lang/tl-stage1.js?v=1" + (nbTlAttempts > 1 ? "&r=" + nbTlAttempts : "");
+  s.onload = function(){
+    var ok = window.NB_TL && NB_TL.lessons && NB_TL.lessons.m1 &&
+             Object.keys(NB_TL.lessons.m1).length === 7 &&
+             Object.keys(NB_TL.lessons.basic).length === 17;
+    if (ok){ nbTlState = "loaded"; nbApplyTl(); }
+    else { nbTlState = "error"; nbTlError(); }
+  };
+  s.onerror = function(){ nbTlState = "error"; nbTlError(); };
+  document.head.appendChild(s);
+}
+function nbTlError(){
+  nbLangStatus('Tagalog could not load. Check your connection and try again. ' +
+    '<button type="button" data-lang-retry>' + esc(nbL('tryAgain','Try again')) + '</button>');
+}
+
+
 /* Facebook Page link — assembled at runtime from small pieces (share-safety rule). */
 var FB_URL = "https://www.facebook.com/profile.php?id=" + ["615","9704","7599","732"].join("");
 var fbLinks = document.querySelectorAll(".fb-link");
@@ -1801,8 +1965,8 @@ function speakJP(text){
 
 function daysGridHTML(){
   var h = '<div class="count-grid" role="list" aria-label="Days of the week">';
-  DAYS.forEach(function(x){
-    h += '<div class="count-tile" role="listitem"><span class="cj" lang="ja">' + esc(x.jp) + '</span><span class="cr">' + esc(x.ro) + '</span><span class="cn">' + esc(x.num) + '</span></div>';
+  DAYS.forEach(function(x,xi){
+    h += '<div class="count-tile" role="listitem"><span class="cj" lang="ja">' + esc(x.jp) + '</span><span class="cr">' + esc(x.ro) + '</span><span class="cn">' + esc(nbDayTile(xi,x.num)) + '</span></div>';
   });
   return h + '</div>';
 }
@@ -1817,43 +1981,43 @@ function countGridHTML(){
 
 function cardHTML(lesson, mod){
   if (lesson.pat) return patternCardHTML(lesson, mod);
-  var label = lesson.day ? ("Day " + lesson.n) : ("No. " + lesson.n);
+  var label = lesson.day ? nbL("day","Day {n}").replace("{n}",lesson.n) : nbL("no","No. {n}").replace("{n}",lesson.n);
   var h = '<article class="phrase-card" id="card-' + mod + '-' + lesson.n + '">';
   h += '<div class="pc-top"><span class="pc-num">' + label + '</span>';
   h += '<h3 class="pc-jp" lang="ja">' + esc(lesson.jp) + '</h3>';
   if (canSpeak){
-    h += '<button type="button" class="pc-speak" data-speak="' + esc(lesson.jp) + '" aria-label="Listen to ' + esc(lesson.ro) + '">' + SPEAK_SVG + '</button>';
+    h += '<button type="button" class="pc-speak" data-speak="' + esc(lesson.jp) + '" aria-label="' + esc(nbL('listenTo','Listen to {x}').replace('{x}',lesson.ro)) + '">' + SPEAK_SVG + '</button>';
   }
   h += '</div>';
   h += '<p class="pc-romaji">' + esc(lesson.ro) + '</p>';
-  h += '<p class="pc-en">' + esc(lesson.en) + '</p>';
-  h += '<p class="pc-use"><b>When to use it</b>' + esc(lesson.use) + '</p>';
+  h += '<p class="pc-en">' + esc(nbLoc(lesson,mod,'en')) + '</p>';
+  h += '<p class="pc-use"><b>' + esc(nbL('whenToUse','When to use it')) + '</b>' + esc(nbLoc(lesson,mod,'use')) + '</p>';
   if (lesson.count) h += countGridHTML();
   if (lesson.days) h += daysGridHTML();
-  h += '<div class="practice"><span class="p-label">Practice — say it out loud 3 times:</span>';
+  h += '<div class="practice"><span class="p-label">' + esc(nbL('practiceSay','Practice — say it out loud 3 times:')) + '</span>';
   h += '<span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
-  h += '<button type="button" class="p-said">I said it</button>';
-  h += '<span class="done-msg" hidden>よくできました！ — done, nice work.</span>';
-  h += '<button type="button" class="reset" hidden>Start again</button>';
+  h += '<button type="button" class="p-said">' + esc(nbL('iSaidIt','I said it')) + '</button>';
+  h += '<span class="done-msg" hidden>' + esc(nbL('doneMsg','よくできました！ — done, nice work.')) + '</span>';
+  h += '<button type="button" class="reset" hidden>' + esc(nbL('startAgain','Start again')) + '</button>';
   h += '</div></article>';
   return h;
 }
 
 function patternCardHTML(lesson, mod){
   var h = '<article class="phrase-card" id="card-' + mod + '-' + lesson.n + '">';
-  h += '<div class="pc-top"><span class="pc-num">Day ' + lesson.n + '</span>';
+  h += '<div class="pc-top"><span class="pc-num">' + esc(nbL('day','Day {n}').replace('{n}',lesson.n)) + '</span>';
   h += '<h3 class="pc-pat">' + esc(lesson.pat) + '</h3></div>';
-  h += '<p class="pc-form"><b>Pattern</b>' + esc(lesson.form) + '</p>';
+  h += '<p class="pc-form"><b>' + esc(nbL('pattern','Pattern')) + '</b>' + esc(lesson.form) + '</p>';
   h += '<p class="pc-mean">' + esc(lesson.mean) + '</p>';
   h += '<div class="pc-example"><div class="pc-top">';
   h += '<h4 class="pc-jp" lang="ja">' + esc(lesson.jp) + '</h4>';
   if (canSpeak){
-    h += '<button type="button" class="pc-speak" data-speak="' + esc(lesson.jp) + '" aria-label="Listen to ' + esc(lesson.ro) + '">' + SPEAK_SVG + '</button>';
+    h += '<button type="button" class="pc-speak" data-speak="' + esc(lesson.jp) + '" aria-label="' + esc(nbL('listenTo','Listen to {x}').replace('{x}',lesson.ro)) + '">' + SPEAK_SVG + '</button>';
   }
   h += '</div>';
   h += '<p class="pc-romaji">' + esc(lesson.ro) + '</p>';
-  h += '<p class="pc-en">' + esc(lesson.en) + '</p></div>';
-  h += '<div class="dlg"><b class="dlg-h">Mini-dialogue</b>';
+  h += '<p class="pc-en">' + esc(nbLoc(lesson,mod,'en')) + '</p></div>';
+  h += '<div class="dlg"><b class="dlg-h">' + esc(nbL('miniDialogue','Mini-dialogue')) + '</b>';
   lesson.dlg.forEach(function(d){
     h += '<div class="dlg-line"><span class="dlg-w" aria-hidden="true">' + esc(d.w) + '</span><div class="dlg-body">' +
       '<span class="dlg-jp" lang="ja">' + esc(d.jp) + '</span>' +
@@ -1861,12 +2025,12 @@ function patternCardHTML(lesson, mod){
       '<span class="dlg-en">' + esc(d.en) + '</span></div></div>';
   });
   h += '</div>';
-  h += '<p class="pc-use"><b>When to use it</b>' + esc(lesson.use) + '</p>';
-  h += '<div class="practice"><span class="p-label">Practice: ' + esc(lesson.prac) + '</span>';
+  h += '<p class="pc-use"><b>' + esc(nbL('whenToUse','When to use it')) + '</b>' + esc(nbLoc(lesson,mod,'use')) + '</p>';
+  h += '<div class="practice"><span class="p-label">' + esc(nbL('practicePrefix','Practice: ')) + esc(lesson.prac) + '</span>';
   h += '<span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
-  h += '<button type="button" class="p-said">I said it</button>';
-  h += '<span class="done-msg" hidden>よくできました！ — done, nice work.</span>';
-  h += '<button type="button" class="reset" hidden>Start again</button>';
+  h += '<button type="button" class="p-said">' + esc(nbL('iSaidIt','I said it')) + '</button>';
+  h += '<span class="done-msg" hidden>' + esc(nbL('doneMsg','よくできました！ — done, nice work.')) + '</span>';
+  h += '<button type="button" class="reset" hidden>' + esc(nbL('startAgain','Start again')) + '</button>';
   h += '</div></article>';
   return h;
 }
@@ -1903,9 +2067,9 @@ function renderMap(elId, list){
   if (!el) return;
   el.innerHTML = list.map(function(m){
     var inner = '<span class="module-num">' + esc(m.num) + '</span>' +
-      '<span class="m-body"><h3>' + esc(m.title) + '</h3><p>' + esc(m.desc) + '</p></span>';
+      '<span class="m-body"><h3>' + esc(nbModField(m,'title')) + '</h3><p>' + esc(nbModField(m,'desc')) + '</p></span>';
     return '<button type="button" class="module-row" data-nav="' + m.route + '">' + inner +
-      '<span class="badge ' + m.cls + '">' + esc(m.badge) + '</span><span class="arrow" aria-hidden="true">→</span></button>';
+      '<span class="badge ' + m.cls + '">' + esc(nbModField(m,'badge')) + '</span><span class="arrow" aria-hidden="true">→</span></button>';
   }).join("");
 }
 renderMap("course-map", MODULES);
@@ -1981,7 +2145,7 @@ function renderLibrary(){
     var l = item.l;
     return l.jp.toLowerCase().indexOf(q) !== -1 ||
            l.ro.toLowerCase().indexOf(q) !== -1 ||
-           l.en.toLowerCase().indexOf(q) !== -1 ||
+           l.en.toLowerCase().indexOf(q) !== -1 || nbLoc(l,item.mod,'en').toLowerCase().indexOf(q) !== -1 ||
            (l.pat && l.pat.toLowerCase().indexOf(q) !== -1);
   });
   grid.innerHTML = shown.map(function(item){
@@ -1989,11 +2153,11 @@ function renderLibrary(){
     return '<button type="button" class="lib-card" data-open-mod="' + item.mod + '" data-open-n="' + l.n + '">' +
       '<span class="lj" lang="ja">' + esc(l.pat ? l.pat : l.jp) + '</span>' +
       '<span class="lr">' + esc(l.ro) + '</span>' +
-      '<span class="le">' + esc(l.en) + '</span>' +
-      '<span class="lm">' + esc(MOD_LABEL[item.mod]) + '</span></button>';
+      '<span class="le">' + esc(nbLoc(l,item.mod,'en')) + '</span>' +
+      '<span class="lm">' + esc(nbModLabel(item.mod)) + '</span></button>';
   }).join("");
   document.getElementById("lib-empty").hidden = shown.length !== 0 || stage2State === "loading" || stage3State === "loading" || stage4State === "loading";
-  document.getElementById("lib-count").textContent = "Showing " + shown.length + " of 381 phrases";
+  document.getElementById("lib-count").textContent = nbL("showing","Showing {x} of 381 phrases").replace("{x}",shown.length);
 }
 renderLibrary();
 
@@ -2047,17 +2211,17 @@ function setStage2Status(html){
 }
 function stage2LoadingUI(){
   stage2Containers().forEach(function(el){
-    el.innerHTML = '<p class="stage2-loading" role="status">Loading Stage 2 lessons…</p>';
+    el.innerHTML = '<p class="stage2-loading" role="status">' + nbL('loadingStage','Loading Stage {n} lessons…').replace('{n}',2) + '</p>';
   });
-  setStage2Status("Loading Stage 2 lessons…");
+  setStage2Status("' + nbL('loadingStage','Loading Stage {n} lessons…').replace('{n}',2) + '");
 }
 function stage2ErrorUI(){
   var msg = '<div class="stage2-error" role="alert">' +
-    '<p>Stage 2 lessons could not load. Check your connection and try again.</p>' +
-    '<button type="button" class="btn btn-pine" data-stage2-retry>Try again</button></div>';
+    '<p>' + nbL('stageLoadError','Stage {n} lessons could not load. Check your connection and try again.').replace('{n}',2) + '</p>' +
+    '<button type="button" class="btn btn-pine" data-stage2-retry>' + esc(nbL('tryAgain','Try again')) + '</button></div>';
   stage2Containers().forEach(function(el){ el.innerHTML = msg; });
-  setStage2Status('Stage 2 lessons could not load. ' +
-    '<button type="button" class="stage2-retry-link" data-stage2-retry>Try again</button>');
+  setStage2Status('' + nbL('stageLoadError','Stage {n} lessons could not load. Check your connection and try again.').replace('{n}',2) + ' ' +
+    '<button type="button" class="stage2-retry-link" data-stage2-retry>' + esc(nbL('tryAgain','Try again')) + '</button>');
 }
 function stage2Ready(){
   for (var n = 17; n <= 28; n++){
@@ -2146,17 +2310,17 @@ function setStage3Status(html){
 }
 function stage3LoadingUI(){
   stage3Containers().forEach(function(el){
-    el.innerHTML = '<p class="stage3-loading" role="status">Loading Stage 3 lessons…</p>';
+    el.innerHTML = '<p class="stage3-loading" role="status">' + nbL('loadingStage','Loading Stage {n} lessons…').replace('{n}',3) + '</p>';
   });
-  setStage3Status("Loading Stage 3 lessons…");
+  setStage3Status("' + nbL('loadingStage','Loading Stage {n} lessons…').replace('{n}',3) + '");
 }
 function stage3ErrorUI(){
   var msg = '<div class="stage3-error" role="alert">' +
-    '<p>Stage 3 lessons could not load. Check your connection and try again.</p>' +
-    '<button type="button" class="btn btn-pine" data-stage3-retry>Try again</button></div>';
+    '<p>' + nbL('stageLoadError','Stage {n} lessons could not load. Check your connection and try again.').replace('{n}',3) + '</p>' +
+    '<button type="button" class="btn btn-pine" data-stage3-retry>' + esc(nbL('tryAgain','Try again')) + '</button></div>';
   stage3Containers().forEach(function(el){ el.innerHTML = msg; });
-  setStage3Status('Stage 3 lessons could not load. ' +
-    '<button type="button" class="stage3-retry-link" data-stage3-retry>Try again</button>');
+  setStage3Status('' + nbL('stageLoadError','Stage {n} lessons could not load. Check your connection and try again.').replace('{n}',3) + ' ' +
+    '<button type="button" class="stage3-retry-link" data-stage3-retry>' + esc(nbL('tryAgain','Try again')) + '</button>');
 }
 function stage3Ready(){
   for (var n = 29; n <= 40; n++){
@@ -2235,17 +2399,17 @@ function setStage4Status(html){
 }
 function stage4LoadingUI(){
   stage4Containers().forEach(function(el){
-    el.innerHTML = '<p class="stage4-loading" role="status">Loading Stage 4 lessons…</p>';
+    el.innerHTML = '<p class="stage4-loading" role="status">' + nbL('loadingStage','Loading Stage {n} lessons…').replace('{n}',4) + '</p>';
   });
-  setStage4Status("Loading Stage 4 lessons…");
+  setStage4Status("' + nbL('loadingStage','Loading Stage {n} lessons…').replace('{n}',4) + '");
 }
 function stage4ErrorUI(){
   var msg = '<div class="stage4-error" role="alert">' +
-    '<p>Stage 4 lessons could not load. Check your connection and try again.</p>' +
-    '<button type="button" class="btn btn-pine" data-stage4-retry>Try again</button></div>';
+    '<p>' + nbL('stageLoadError','Stage {n} lessons could not load. Check your connection and try again.').replace('{n}',4) + '</p>' +
+    '<button type="button" class="btn btn-pine" data-stage4-retry>' + esc(nbL('tryAgain','Try again')) + '</button></div>';
   stage4Containers().forEach(function(el){ el.innerHTML = msg; });
-  setStage4Status('Stage 4 lessons could not load. ' +
-    '<button type="button" class="stage4-retry-link" data-stage4-retry>Try again</button>');
+  setStage4Status('' + nbL('stageLoadError','Stage {n} lessons could not load. Check your connection and try again.').replace('{n}',4) + ' ' +
+    '<button type="button" class="stage4-retry-link" data-stage4-retry>' + esc(nbL('tryAgain','Try again')) + '</button>');
 }
 function stage4Ready(){
   for (var n = 41; n <= 52; n++){
@@ -2443,6 +2607,37 @@ document.addEventListener("click", function(ev){
   go(nav.getAttribute("data-nav"));
 });
 window.addEventListener("hashchange", function(){ show(currentRoute()); });
+
+/* Language switcher wiring + Stage 2-4 Tagalog notes + remembered choice */
+(function(){
+  function addNote(viewId, key){
+    var view = document.getElementById(viewId);
+    if (!view) return;
+    var wrap = view.querySelector(".wrap");
+    if (!wrap) return;
+    var note = document.createElement("p");
+    note.className = "nb-lang-note";
+    note.setAttribute("data-note-key", key);
+    note.hidden = true;
+    var head = wrap.querySelector(".lesson-head");
+    if (head && head.nextSibling) wrap.insertBefore(note, head.nextSibling);
+    else wrap.appendChild(note);
+  }
+  for (var n = 17; n <= 28; n++) addNote("view-m" + n, "noteStage2");
+  for (var n2 = 29; n2 <= 40; n2++) addNote("view-m" + n2, "noteStage3");
+  for (var n3 = 41; n3 <= 52; n3++) addNote("view-m" + n3, "noteStage4");
+  addNote("view-library", "noteLibrary");
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-lang]") : null;
+    if (btn){ nbSetLang(btn.getAttribute("data-lang")); return; }
+    var retry = ev.target.closest ? ev.target.closest("[data-lang-retry]") : null;
+    if (retry) nbSetLang("tl");
+  });
+  var stored = null;
+  try { stored = localStorage.getItem("nb-lang"); } catch (e) {}
+  if (stored === "tl") nbSetLang("tl");
+})();
+
 show(currentRoute());
 })();
 </script>
