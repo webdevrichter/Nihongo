@@ -84,8 +84,8 @@
   .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright)}
   nav.mainnav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;flex:1 1 auto}
   nav.mainnav::-webkit-scrollbar{display:none}
-  nav.mainnav button{background:rgba(243,239,226,.07);border:1px solid rgba(207,166,74,.38);color:#e9e4d2;font:inherit;font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;flex:0 0 auto;white-space:nowrap}
-  nav.mainnav button:hover{border-color:rgba(207,166,74,.7);background:rgba(207,166,74,.18)}
+  nav.mainnav button,nav.mainnav a.exam-link{background:rgba(243,239,226,.07);border:1px solid rgba(207,166,74,.38);color:#e9e4d2;font:inherit;font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px;flex:0 0 auto;white-space:nowrap}
+  nav.mainnav button:hover,nav.mainnav a.exam-link:hover{border-color:rgba(207,166,74,.7);background:rgba(207,166,74,.18)}
   nav.mainnav button[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:#231a05;font-weight:700}
 
   /* ---------- hero ---------- */
@@ -293,6 +293,7 @@
   .lang-dd-status:empty{display:none}
   .lang-dd-status button{font:inherit;font-weight:700;color:var(--gold-ink);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px;min-height:36px}
   .nb-lang-note{background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold-ink);border-radius:12px;padding:10px 14px;font-weight:600;margin:14px 0}
+nav.mainnav a.exam-link{text-decoration:none;display:inline-flex;align-items:center;background:var(--gold);border-color:var(--gold);color:#231a05;font-weight:800}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5760514840075915" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -406,6 +407,7 @@
     </div>
     <nav class="mainnav" aria-label="Main">
       <button type="button" data-nav="home">Home</button>
+      <a class="exam-link" href="exam/">Exam Tracks</a>
       <button type="button" data-nav="m1" data-stage="1">Module 1</button>
       <button type="button" data-nav="m2" data-stage="1">Module 2</button>
       <button type="button" data-nav="m3" data-stage="1">Module 3</button>
